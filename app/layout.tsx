@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { Bebas_Neue, Cormorant_Garamond, Inter, Manrope, Oswald } from "next/font/google";
 import "./globals.css";
+import { Providers } from "./providers";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
@@ -65,9 +66,9 @@ export default function RootLayout({
   return (
     <html lang="no">
       <body
-        className={`${sans.variable} ${serif.variable} ${oswald.variable} ${interCard.variable} ${bebas.variable} ${GeistMono.variable} m-0 min-h-screen min-h-dvh bg-background p-0 font-sans antialiased text-foreground`}
+        className={`${sans.variable} ${serif.variable} ${oswald.variable} ${interCard.variable} ${bebas.variable} ${GeistMono.variable} m-0 min-h-[100svh] bg-background p-0 font-sans antialiased text-foreground`}
       >
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

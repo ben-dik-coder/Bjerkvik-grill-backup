@@ -16,6 +16,10 @@ npm run dev
 
 Applikasjonen starter på [http://localhost:3002](http://localhost:3002) (port er definert i `package.json`).
 
+Nederst til venstre (over bunnmenyen) finnes **«Ikke fornøyd? Tilbake til før»**: den bytter til forrige forsides utseende (lagres i nettleseren). **«Prøv det nye utseendet igjen»** bytter tilbake.
+
+**Viktig — Node-versjon:** Bruk **Node 22 LTS** (se fila `.nvmrc`). Med **Node 24** feiler `npm run dev` ofte. Får du `semver ... satisfies is not a function` på **Node 22** også, kjør `rm -rf node_modules && npm install` — da legges en liten **patch** på Next.js på plass automatisk (med `patch-package`).
+
 ## Produksjonsbygg
 
 ```bash

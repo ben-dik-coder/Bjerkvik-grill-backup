@@ -40,9 +40,7 @@ export function FavorittMenyKort({
 
   const contentShellKlasser = [
     "relative z-[3] flex h-full min-h-0 w-full flex-1 flex-col overflow-y-auto px-2.5 py-2.5 sm:px-3 sm:py-3 md:px-4 md:py-4",
-    medFoto
-      ? "backdrop-blur-[0.5px]"
-      : "bg-gradient-to-b from-white/[0.095] to-white/[0.04] backdrop-blur-[2px]",
+    medFoto ? "" : "bg-gradient-to-b from-white/[0.14] to-white/[0.055]",
   ].join(" ");
 
   const tittelKlasser =
@@ -62,21 +60,27 @@ export function FavorittMenyKort({
     <div className="relative flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden bg-[#241a13] text-left">
       {medFoto ? (
         <>
-          <Image
-            src={coverSrc!}
-            alt=""
-            fill
-            className="z-0 object-cover object-center"
-            sizes="(max-width: 640px) 224px, 240px"
-            unoptimized
-          />
+          {/* Nedtonet foto + varmt slør — skarp bildekvalitet, ikke vaskeblur. */}
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <Image
+              src={coverSrc!}
+              alt=""
+              fill
+              className="object-cover object-center brightness-[0.93] saturate-[0.88] contrast-[0.98]"
+              sizes="(max-width: 640px) 224px, 240px"
+              unoptimized
+            />
+          </div>
           <div
-            className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/[0.62] via-black/[0.28] via-55% to-black/15"
+            className="pointer-events-none absolute inset-0 z-[1] bg-[#453a32]/34"
             aria-hidden
           />
           <div
-            className="pointer-events-none absolute inset-0 z-[2] opacity-[0.05]"
-            style={{ backgroundImage: GRAIN_SVG }}
+            className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_right,rgba(22,18,15,0.72)_0%,rgba(22,18,15,0.18)_24%,transparent_46%)]"
+            aria-hidden
+          />
+          <div
+            className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#15110e]/88 via-[#1f1815]/38 via-[52%] to-[#6e5c4f]/12"
             aria-hidden
           />
         </>

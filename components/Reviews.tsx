@@ -2,15 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 import { REVIEWS, SITE } from "@/lib/constants";
-import {
-  ScrollReveal,
-  SCROLL_EASE,
-  SCROLL_VIEWPORT,
-  scrollRevealTransition,
-} from "@/components/ScrollReveal";
+import { useUiVariant } from "@/components/UiVariantProvider";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 export function parseRatingDisplay(s: string): number {
   const n = Number(String(s).replace(",", "."));
@@ -129,6 +124,8 @@ function ReviewCardContent({
 const REVIEW_MOBILE_AUTO_INTERVAL_MS = 6500;
 
 export function Reviews() {
+  const { variant: uiVariant } = useUiVariant();
+  const showExtras = uiVariant === "enhanced";
   const [active, setActive] = useState(0);
   const [autoplayKey, setAutoplayKey] = useState(0);
   const r = REVIEWS[active];
@@ -166,9 +163,9 @@ export function Reviews() {
   }, [autoplayKey]);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-7 md:px-8">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <ScrollReveal y={14} delay={0} className="min-w-0">
+    <section className="mx-auto max-w-6xl px-4 py-7 md:px-8 md:py-9">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
+        <ScrollReveal delay={0} className="min-w-0">
           <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white">
             Hva folk sier
           </h2>
@@ -177,7 +174,6 @@ export function Reviews() {
           </p>
         </ScrollReveal>
         <ScrollReveal
-          y={14}
           delay={0.07}
           className="flex w-full flex-col items-start gap-2 rounded-2xl border border-white/[0.08] bg-black/25 px-4 py-3 sm:max-w-sm sm:items-end sm:text-right"
         >
@@ -192,21 +188,27 @@ export function Reviews() {
             <span className="font-semibold text-white/80">{SITE.reviewCount}</span>{" "}
             anmeldelser på Google
           </p>
+          {showExtras ? (
+            <a
+              href={SITE.googleReviewsListingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-semibold uppercase tracking-wider text-accent underline decoration-accent/40 underline-offset-[3px] transition hover:text-white hover:decoration-white/60"
+            >
+              Les flere på Google
+            </a>
+          ) : null}
         </ScrollReveal>
       </div>
 
       {/* Mobil: ett kort med prikker */}
       <ScrollReveal
-        className="mt-4 md:hidden"
-        y={18}
+        className="mt-3 md:hidden"
         delay={0.03}
         aria-live="polite"
       >
-        <motion.div
+        <div
           key={r.id}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, ease: SCROLL_EASE }}
           className="overflow-hidden rounded-3xl bg-raised p-4 shadow-card ring-1 ring-white/[0.06]"
         >
           <ReviewCardContent {...r} />
@@ -227,36 +229,31 @@ export function Reviews() {
               />
             ))}
           </div>
-        </motion.div>
+        </div>
       </ScrollReveal>
 
       {/* PC / tablet */}
-      <div className="mt-4 hidden gap-4 md:mx-auto md:grid md:max-w-4xl md:grid-cols-2">
+      <div className="mt-3 hidden gap-3 md:mx-auto md:grid md:max-w-4xl md:grid-cols-2">
         {REVIEWS.map((review, idx) => (
-          <motion.article
+          <article
             key={review.id}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={SCROLL_VIEWPORT}
-            transition={scrollRevealTransition(idx * 0.05)}
-            className="rounded-3xl bg-raised p-5 shadow-card ring-1 ring-white/[0.06]"
+            className="rounded-3xl bg-raised p-4 shadow-card ring-1 ring-white/[0.06]"
           >
             <ReviewCardContent {...review} />
-          </motion.article>
+          </article>
         ))}
       </div>
 
-      <ScrollReveal y={16} delay={0.04} className="mt-4">
-        <motion.a
-        href={SITE.mapsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        whileTap={{ scale: 0.99 }}
-        className="mt-4 flex w-full min-h-[52px] items-center justify-center gap-2 rounded-3xl border border-accent/60 bg-black/35 py-3 text-sm font-bold uppercase tracking-wide text-accent transition hover:bg-accent/10"
-      >
-        <Star className="h-4 w-4 fill-accent text-accent" />
-        Se alle {SITE.reviewCount} på Google
-      </motion.a>
+      <ScrollReveal delay={0.04} className="mt-3">
+        <a
+          href={SITE.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex w-full min-h-[48px] items-center justify-center gap-2 rounded-3xl border border-accent/60 bg-black/35 py-2.5 text-sm font-bold uppercase tracking-wide text-accent transition hover:bg-accent/10 active:scale-[0.99]"
+        >
+          <Star className="h-4 w-4 fill-accent text-accent" />
+          Se alle {SITE.reviewCount} på Google
+        </a>
       </ScrollReveal>
     </section>
   );

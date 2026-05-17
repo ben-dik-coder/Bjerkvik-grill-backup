@@ -26,9 +26,20 @@ export const SITE = {
     "Du finner oss på Maridalsveien i Bjerkvik — ta gjerne kontakt eller kom innom.",
   /** Øyenkast over intro på forsiden */
   forsideIntroEyebrow: "Grill • Pizza • Kebab",
-  /** Brødtekst under «Velkommen til …» (før hurtigvalg-kort) */
+  /** Overskrift i den grå intro-boksen (under øyenkast) */
+  forsideIntroHeading: "Et uformelt og hyggelig spisested midt i hjertet av Bjerkvik",
+  /** Brødtekst under overskrift i intro-boksen (før hurtigvalg-kort) */
   forsideIntro:
     "Hos oss får du saftige burgere, fersk pizza, kebab og grillretter laget med gode råvarer og ekte grillsmak. Vi ønsker å skape en hyggelig atmosfære der både familier, venner og reisende kan nyte god mat i rolige og trivelige omgivelser.",
+  /** Kort hint om bestilling — under velkomst (kun «nytt» utseende) */
+  forsideOrderHint:
+    "Bestill via menyen under, eller ring oss — vi hjelper deg gjerne.",
+  /**
+   * Lenke der folk kan lese Google-anmeldelser (ofte samme som kart-søk).
+   * Bytt til direkte Google-places-URL for bedrift om du har den.
+   */
+  googleReviewsListingUrl:
+    "https://www.google.com/maps/search/?api=1&query=Maridalsveien+1,+8530+Bjerkvik,+Norway",
 } as const;
 
 /** Åpningstider — som på Google Bedriftsprofil (helligdager kan avvike) */
@@ -45,10 +56,10 @@ export const OPENING_WEEK = [
 /** Lokale bilder under `public/images/` — bytt filer uten å endre konstantnavn */
 export const IMG = {
   hero: "/images/hero.png",
-  /** Brukt i forsiden (delt hero) */
-  hero1: "/images/vf.png",
-  /** Forside hero-bakgrunn (full bredde) — fil: `public/images/hr.png` */
-  bg5: "/images/hr.png",
+  /** Forside hero-bilde (fullskjerm-bakgrunn m.m.) — `public/images/lop1.png` */
+  hero1: "/images/lop1.png",
+  /** Forside hero-bakgrunn (full bredde) — fil: `public/images/gmm.png` */
+  bg5: "/images/gmm.png",
   burgerCat:
     "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=85&auto=format&fit=crop",
   sushiCat:

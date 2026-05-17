@@ -5,6 +5,10 @@ import path from "node:path";
  * `npm run dev` setter `NEXT_DEV_CACHE=1` → output i `.next-dev`
  * `next build` / `next start` uten den variabelen → `.next`
  * Da skriver ikke dev og build til samme mappe (færre ENOENT / 500).
+ *
+ * Vi setter ikke `allowedDevOrigins`: Next.js bruker da kun «warn» for kryss-origin mot `/_next/*`
+ * i dev og blokkerer ikke chunk-henting. Med eksplisitt `allowedDevOrigins` blir modus «block» og
+ * siden kan henge i lasting (innebygd nettleser, LAN, localhost vs 127.0.0.1).
  */
 const nextConfig: NextConfig = {
   /** Unngår at Next henter workspace-root fra tilfeldig package-lock langt opp i mapper */
@@ -12,8 +16,6 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DEV_CACHE === "1" ? ".next-dev" : ".next",
   /** Skjul Next-indikator / mindre dev-UI — bedre for kundedemo også i dev */
   devIndicators: false,
-  /** `localhost` og `127.0.0.1` er ulike opprinnelser; unngå dev-varsel når du åpner via IP. */
-  allowedDevOrigins: ["127.0.0.1"],
   images: {
     remotePatterns: [
       {

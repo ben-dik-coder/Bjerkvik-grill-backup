@@ -7,8 +7,6 @@ import { X } from "lucide-react";
 import { FACEBOOK_FEED_IMAGES, SITE } from "@/lib/constants";
 import {
   ScrollReveal,
-  SCROLL_VIEWPORT,
-  scrollRevealTransition,
 } from "@/components/ScrollReveal";
 
 function FacebookGlyph({ className }: { className?: string }) {
@@ -42,21 +40,17 @@ export function FacebookFeed() {
   }, [lightboxSrc]);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-6 md:px-8">
-      <ScrollReveal y={12} delay={0}>
+    <section className="mx-auto max-w-6xl px-4 py-7 md:px-8 md:py-9">
+      <ScrollReveal delay={0}>
         <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white">
           Finn oss på Facebook
         </h2>
       </ScrollReveal>
-      <ScrollReveal className="-mx-4 mt-4 md:mx-0" y={18} delay={0.03}>
-        <div className="no-scrollbar flex touch-pan-x gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:grid md:grid-cols-4 md:gap-3 md:overflow-visible md:px-0">
-        {shots.map((src, i) => (
-          <motion.div
+      <ScrollReveal className="-mx-4 mt-3 md:mx-0" delay={0.03}>
+        <div className="no-scrollbar flex touch-pan-x gap-3 overflow-x-auto overscroll-x-contain px-4 pb-1 md:mx-0 md:grid md:grid-cols-4 md:gap-3 md:overflow-visible md:overscroll-x-auto md:px-0">
+        {shots.map((src) => (
+          <div
             key={src}
-            initial={{ opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={SCROLL_VIEWPORT}
-            transition={scrollRevealTransition(i * 0.045)}
             className="relative aspect-square w-[26vw] shrink-0 md:aspect-[4/5] md:w-auto"
           >
             <button
@@ -77,7 +71,7 @@ export function FacebookFeed() {
                 aria-hidden
               />
             </button>
-          </motion.div>
+          </div>
         ))}
         </div>
       </ScrollReveal>
@@ -99,7 +93,7 @@ export function FacebookFeed() {
             <button
               type="button"
               onClick={() => setLightboxSrc(null)}
-              className="absolute right-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.75rem,env(safe-area-inset-top))] z-[2] flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/25"
+              className="absolute right-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.75rem,env(safe-area-inset-top))] z-[2] flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-black/55 text-white ring-1 ring-white/25 transition hover:bg-black/65"
               aria-label="Lukk"
             >
               <X className="h-6 w-6" strokeWidth={2} />
@@ -117,7 +111,7 @@ export function FacebookFeed() {
                 alt=""
                 width={1920}
                 height={1440}
-                className="max-h-[calc(100dvh-6rem-env(safe-area-inset-bottom)-env(safe-area-inset-top))] max-w-[calc(100vw-1.75rem-env(safe-area-inset-left)-env(safe-area-inset-right))] h-auto w-auto object-contain"
+                className="max-h-[calc(100svh-6rem-env(safe-area-inset-bottom)-env(safe-area-inset-top))] max-w-[calc(100vw-1.75rem-env(safe-area-inset-left)-env(safe-area-inset-right))] h-auto w-auto object-contain"
                 sizes="100vw"
                 priority
               />
@@ -126,17 +120,16 @@ export function FacebookFeed() {
         ) : null}
       </AnimatePresence>
 
-      <ScrollReveal y={14} delay={0.06}>
-        <motion.a
+      <ScrollReveal delay={0.06}>
+        <a
           href={SITE.facebook}
           target="_blank"
           rel="noopener noreferrer"
-          whileTap={{ scale: 0.99 }}
-          className="mt-4 flex w-full min-h-[52px] items-center justify-center gap-2 rounded-3xl border border-accent/60 bg-black/35 py-3 text-sm font-bold uppercase tracking-wide text-accent transition hover:bg-accent/10"
+          className="mt-4 flex w-full min-h-[52px] items-center justify-center gap-2 rounded-3xl border border-accent/60 bg-black/35 py-3 text-sm font-bold uppercase tracking-wide text-accent transition hover:bg-accent/10 active:scale-[0.99]"
         >
           <FacebookGlyph className="h-4 w-4" />
           {SITE.facebookLabel}
-        </motion.a>
+        </a>
       </ScrollReveal>
     </section>
   );

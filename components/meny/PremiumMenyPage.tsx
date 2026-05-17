@@ -393,7 +393,7 @@ export function PremiumMenyPageContent({
       className={
         experimentalSurface
           ? "min-h-screen bg-transparent text-stone-900"
-          : "relative isolate min-h-screen min-h-dvh w-full bg-[#d9d4cc] text-[#1c1714]"
+          : "relative isolate min-h-screen min-h-[100svh] w-full bg-[#d9d4cc] text-[#1c1714]"
       }
     >
       <header

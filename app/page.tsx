@@ -1,5 +1,5 @@
 import { AboutSection } from "@/components/AboutSection";
-import { BottomNav } from "@/components/BottomNav";
+import { ForsideSectionDivider } from "@/components/ForsideSectionDivider";
 import { ForsidePlakatBakgrunnSkall } from "@/components/ForsidePlakatBakgrunnSkall";
 import { Hero } from "@/components/Hero";
 import { FacebookFeed } from "@/components/FacebookFeed";
@@ -11,31 +11,24 @@ export default function Home() {
   const plakatForside = forsidePlakatBakgrunnAktivert();
 
   const main = (
-    <main className="pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))] lg:pb-[calc(8rem+env(safe-area-inset-bottom,0px))]">
+    <main className="pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] md:pb-8">
       <Hero synkMenyBakgrunn={plakatForside} />
-      <div className="relative mx-auto max-w-7xl">
+      <ForsideSectionDivider spacing="tight" />
+      <div className="relative mx-auto max-w-7xl pt-6 md:pt-8">
         <FacebookFeed />
+        <ForsideSectionDivider />
         <Reviews />
+        <ForsideSectionDivider />
         <AboutSection />
+        <ForsideSectionDivider />
         <LocationSection />
       </div>
     </main>
   );
 
-  /** `BottomNav` er `fixed` til viewport — må ligge utenfor plakat-/overflow-shell. Ytre div har IKKE `overflow-x-clip`. */
   if (!plakatForside) {
-    return (
-      <div className="relative min-h-dvh w-full">
-        <div className="min-h-screen min-h-dvh w-full overflow-x-clip bg-background">{main}</div>
-        <BottomNav />
-      </div>
-    );
+    return <div className="w-full overflow-x-clip bg-background">{main}</div>;
   }
 
-  return (
-    <div className="relative min-h-dvh w-full">
-      <ForsidePlakatBakgrunnSkall>{main}</ForsidePlakatBakgrunnSkall>
-      <BottomNav />
-    </div>
-  );
+  return <ForsidePlakatBakgrunnSkall>{main}</ForsidePlakatBakgrunnSkall>;
 }

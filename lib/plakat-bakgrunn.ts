@@ -33,4 +33,4 @@ export const FORSIDE_OG_MENY_PLAKAT_UTKANT_STIL: CSSProperties = {
 };
 
 /** Limt topplinje på forsiden (synk med plakat-bakgrunn). */
-export const FORSIDE_PLAKAT_TOPBAR_BG = "rgba(69, 58, 50, 0.9)";
+export const FORSIDE_PLAKAT_TOPBAR_BG = "rgba(62, 52, 45, 0.96)";

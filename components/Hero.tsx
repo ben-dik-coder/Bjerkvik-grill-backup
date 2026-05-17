@@ -13,6 +13,12 @@ import {
   Users,
   PhoneCall,
   ChevronRight,
+  ArrowRight,
+  Leaf,
+  Flame,
+  Heart,
+  ShoppingBag,
+  Clock,
   MapPin,
 } from "lucide-react";
 import { Logo } from "./Logo";
@@ -29,32 +35,10 @@ import {
   FAVORITT_TOUCH,
 } from "./FavorittMenyKort";
 import { StarsRow, parseRatingDisplay } from "@/components/Reviews";
-import { IMG, SITE } from "@/lib/constants";
+import { useUiVariant } from "@/components/UiVariantProvider";
+import { IMG, OPENING_WEEK, SITE } from "@/lib/constants";
 import { FORSIDE_PLAKAT_TOPBAR_BG } from "@/lib/plakat-bakgrunn";
 import { LV_MENU, HURTIGVALG_BIFF_BANNER } from "@/lib/layout-valg/menu-data";
-
-const MAP_EMBED_FORSIDE = `https://maps.google.com/maps?q=${encodeURIComponent(
-  SITE.address,
-)}&output=embed`;
-
-/** Samme uttrykk som hero-CTA «Se vår meny» (plakat med max-bredde). */
-const HERO_MENY_CTA_KLASSE =
-  "inline-flex min-h-[46px] w-full max-w-xs items-center justify-center gap-2 rounded-md border border-accent bg-accent px-6 text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:brightness-105 active:scale-[0.99]";
-
-/** Full bredde variant (hero uten plakat-synk). */
-const HERO_MENY_CTA_KLASSE_FULL_BREDDE =
-  "inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md border border-accent bg-accent px-6 text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:brightness-105 active:scale-[0.99]";
-
-/** Gul knapp i halv bredde (f.eks. faner to kolonner). */
-const HERO_MENY_CTA_KLASSE_AKTIV_DELT =
-  "inline-flex min-h-[46px] flex-1 items-center justify-center gap-1.5 rounded-md border border-accent bg-accent px-2 text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:brightness-105 active:scale-[0.99] sm:px-3 sm:gap-2";
-
-const HERO_MENY_CTA_KLASSE_INAKTIV_DELT =
-  "inline-flex min-h-[46px] flex-1 items-center justify-center gap-1.5 rounded-md border border-accent/50 bg-transparent px-2 text-xs font-black uppercase tracking-[0.18em] text-accent transition hover:bg-accent/15 hover:text-ink sm:px-3 sm:gap-2";
-
-/** Under innebygd kart: samme gullknapp som hero, flatt mot kartet (forelder har ramme). */
-const HERO_MENY_CTA_KLASSE_KART_NEDRE =
-  "inline-flex min-h-[46px] w-full items-center justify-center gap-2 border-t border-black/10 bg-accent px-6 text-xs font-black uppercase tracking-[0.18em] text-ink transition hover:brightness-105 active:scale-[0.99]";
 
 const FAVORITT_KORT_LENKE_KLASSE =
   "group/card relative flex h-64 w-56 shrink-0 flex-col overflow-hidden rounded-2xl border border-[rgba(181,137,82,0.45)] sm:h-64 sm:w-60 md:rounded-[18px]";
@@ -75,7 +59,8 @@ const HURTIGVALG_IMG_KLASSE =
   "brightness-[1.05] saturate-[1.06] md:brightness-[1.06] md:saturate-[1.07]";
 
 const HURTIGVALG_CARD_KLASSE =
-  "group relative overflow-hidden rounded-[14px] border border-[#b58952]/45 bg-[#16120f] shadow-card";
+  "group relative isolate overflow-hidden rounded-2xl border border-[#b58952]/32 bg-[#16120f] shadow-[0_10px_36px_rgba(0,0,0,0.36),0_2px_10px_rgba(0,0,0,0.18)] ring-1 ring-inset ring-white/[0.055] transition-none hover:border-[#c9a063]/42 hover:shadow-[0_16px_44px_rgba(0,0,0,0.42)] md:transition-[box-shadow,border-color] md:duration-300 md:ease-out";
+
 
 function hurtigvalgCtaTekst(label: HurtigvalgMenyBannerItem["label"]): string {
   if (label === "Burgere") return "Se burgermeny";
@@ -85,29 +70,221 @@ function hurtigvalgCtaTekst(label: HurtigvalgMenyBannerItem["label"]): string {
   return "Se i menyen";
 }
 
-/** Meny-hurtigkort: samme layout som burger (gyllen label, to tittellinjer, strek, brødtekst, CTA + rund knapp). */
+/** Normaliser «12–21» til «12:00 – 21:00» (som på referanse-skissen). */
+function formatOpeningClockRange(raw: string): string {
+  const m = raw.trim().match(/^(\d{1,2})\s*[\u2013\-]\s*(\d{1,2})$/);
+  if (!m) return raw;
+  const [, a, b] = m;
+  return `${String(a).padStart(2, "0")}:00 – ${String(b).padStart(2, "0")}:00`;
+}
+
+function heroOpeningSummary():
+  | { mode: "uniform"; label: string; timeLine: string }
+  | { mode: "today"; label: string; dayLine: string; timeLine: string } {
+  const hourVariants = [...new Set(OPENING_WEEK.map((d) => d.hours))];
+  const uniform = hourVariants.length === 1;
+  const raw = hourVariants[0] ?? "";
+  const timeLine = formatOpeningClockRange(raw);
+  if (uniform) {
+    return { mode: "uniform", label: "Hver dag", timeLine };
+  }
+  const jsDay = new Date().getDay();
+  const todayIdx = jsDay === 0 ? 6 : jsDay - 1;
+  const todayRow = OPENING_WEEK[todayIdx];
+  return {
+    mode: "today",
+    label: "I dag",
+    dayLine: todayRow.day,
+    timeLine: formatOpeningClockRange(todayRow.hours),
+  };
+}
+
+function splitBusinessTitle(name: string): { lead: string; last: string } {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length < 2) return { lead: "", last: name.trim() };
+  const last = parts[parts.length - 1]!;
+  const lead = parts.slice(0, -1).join(" ");
+  return { lead, last };
+}
+
+/**
+ * Mobil hero som matcher referanse-layout: velkomst, tagline, tre egenskaper,
+ * «Se vår meny» + «Ring oss», og tre kolonner info nederst.
+ */
+function HeroMobilReferanseOppsett() {
+  const opening = heroOpeningSummary();
+  const { lead: titleLead, last: titleLast } = splitBusinessTitle(SITE.name);
+  const addrParts = SITE.address.split(",").map((s) => s.trim()).filter(Boolean);
+  const addrStreet = addrParts[0] ?? SITE.address;
+  const addrRest = addrParts.slice(1).join(", ");
+
+  const punktKlasser =
+    "flex items-center gap-1 font-display text-[8px] font-bold uppercase tracking-[0.14em] text-[#C59D5F] sm:text-[9px] sm:tracking-[0.16em]";
+
+  return (
+    <div className="mx-auto flex min-h-0 w-full max-w-[min(100%,26rem)] flex-1 flex-col justify-center gap-4 px-1 py-2 sm:max-w-md md:gap-5 md:py-3 lg:max-w-xl">
+      <div className="flex flex-col items-center text-center">
+        <p className="font-display text-[10px] font-bold uppercase tracking-[0.28em] text-[#C59D5F] sm:text-[11px]">
+          Velkommen til
+        </p>
+
+        <h1 className="mt-3 max-w-[min(100%,20rem)] font-display text-[1.85rem] font-black uppercase leading-[1.05] tracking-[0.02em] text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.55),0_1px_0_rgba(0,0,0,0.35)] sm:text-[2.05rem] md:text-[2.25rem] lg:text-[2.45rem]">
+          <span className="inline-block">{titleLead}</span>{" "}
+          <span className="relative inline-block pb-1">
+            {titleLast}
+            <span
+              className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#C59D5F]"
+              aria-hidden
+            />
+          </span>
+        </h1>
+
+        <p className="mt-4 max-w-[min(100%,22rem)] px-1 text-[13px] font-medium leading-snug text-white sm:text-sm">
+          Ekte grill, pizza og kebab laget med{" "}
+          <span className="font-semibold text-[#C59D5F]">
+            kjærlighet
+          </span>{" "}
+          i Bjerkvik.
+        </p>
+
+        <div
+          className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 px-1 text-[#C59D5F]"
+          role="group"
+          aria-label="Kvaliteter"
+        >
+          <span className={punktKlasser}>
+            <Leaf className="size-3 shrink-0 opacity-95 sm:size-3.5" strokeWidth={2} aria-hidden />
+            Ferske råvarer
+          </span>
+          <span className="text-[10px] font-bold text-white/55" aria-hidden>
+            ·
+          </span>
+          <span className={punktKlasser}>
+            <Flame className="size-3 shrink-0 opacity-95 sm:size-3.5" strokeWidth={2} aria-hidden />
+            Grillet med omsorg
+          </span>
+          <span className="text-[10px] font-bold text-white/55" aria-hidden>
+            ·
+          </span>
+          <span className={punktKlasser}>
+            <Heart className="size-3 shrink-0 opacity-95 sm:size-3.5" strokeWidth={2} aria-hidden />
+            Lokal favoritt
+          </span>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-2 sm:gap-2.5 md:gap-3">
+        <div className="flex w-full flex-row items-stretch justify-center gap-2.5 sm:gap-3">
+        <Link
+          href="/meny"
+          className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-[#C59D5F] px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.14em] text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] ring-1 ring-black/10 transition hover:brightness-[1.06] active:scale-[0.99] sm:min-h-[52px] sm:px-5 sm:text-xs sm:tracking-[0.16em]"
+        >
+          <span className="whitespace-nowrap">Se vår meny</span>
+          <span
+            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white shadow-inner ring-1 ring-black/10"
+            aria-hidden
+          >
+            <ArrowRight className="size-[15px] text-[#8a6838]" strokeWidth={2.75} />
+          </span>
+        </Link>
+        <a
+          href={SITE.phoneHref}
+          className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full border-2 border-white/95 bg-transparent px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.14em] text-white shadow-[0_4px_18px_rgba(0,0,0,0.25)] transition hover:bg-white/10 active:scale-[0.99] sm:min-h-[52px] sm:px-5 sm:text-xs sm:tracking-[0.16em]"
+        >
+          <Phone className="size-[17px] shrink-0 opacity-95" strokeWidth={2.35} aria-hidden />
+          Ring oss
+        </a>
+      </div>
+
+      <div
+        className="w-full rounded-xl border border-white/[0.14] bg-[rgba(18,16,14,0.92)] px-1 py-3 shadow-[0_14px_40px_rgba(0,0,0,0.45)] sm:px-2 sm:py-4"
+        aria-label="Åpningstider, takeaway og adresse"
+      >
+        <div className="grid grid-cols-3 divide-x divide-white/[0.12]">
+          <div className="flex flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
+            <Clock className="size-[18px] text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
+            <p className="font-display text-[8px] font-bold uppercase tracking-[0.16em] text-[#C59D5F] sm:text-[9px]">
+              Åpningstider
+            </p>
+            {opening.mode === "uniform" ? (
+              <>
+                <p className="text-[11px] font-semibold leading-tight text-white sm:text-xs">{opening.label}</p>
+                <p className="text-[11px] font-medium tabular-nums leading-tight text-white/92 sm:text-xs">
+                  {opening.timeLine}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-[10px] font-semibold leading-tight text-white sm:text-[11px]">
+                  <span className="text-[#C59D5F]">{opening.label}</span> {opening.dayLine}
+                </p>
+                <p className="text-[11px] font-medium tabular-nums leading-tight text-white/92 sm:text-xs">
+                  {opening.timeLine}
+                </p>
+              </>
+            )}
+          </div>
+
+          <div className="flex flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
+            <ShoppingBag className="size-[18px] text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
+            <p className="font-display text-[8px] font-bold uppercase tracking-[0.16em] text-[#C59D5F] sm:text-[9px]">
+              Takeaway
+            </p>
+            <p className="text-[11px] font-semibold leading-tight text-white sm:text-xs">Rask henting</p>
+            <p className="text-[11px] font-medium leading-tight text-white/88 sm:text-xs">– klar når du er!</p>
+          </div>
+
+          <div className="flex flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
+            <MapPin className="size-[18px] text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
+            <p className="font-display text-[8px] font-bold uppercase tracking-[0.16em] text-[#C59D5F] sm:text-[9px]">
+              Finn oss
+            </p>
+            <p className="max-w-[6.5rem] text-[11px] font-semibold leading-snug text-white sm:max-w-none sm:text-xs">
+              {addrStreet}
+            </p>
+            {addrRest ? (
+              <p className="text-[11px] font-medium tabular-nums leading-snug text-white/88 sm:text-xs">{addrRest}</p>
+            ) : null}
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  );
+}
+
+/** Meny-hurtigkort: samme layout som burger (gyllen label, to tittellinjer, strek, CTA + rund knapp). */
 function HurtigvalgMenyKort({
   item,
   variant,
+  coverPriority = false,
 }: {
   item: HurtigvalgMenyBannerItem;
   variant: "featured" | "half";
+  /** Laster forsides meny-bilder tidlig — mindre høyde‑rykk når dekodet mens du scroller */
+  coverPriority?: boolean;
 }) {
   const featured = variant === "featured";
   const imgObj =
     featured && item.key === "biff" ? "object-[52%_center]" : featured ? "object-[58%_center]" : "object-[52%_center]";
 
+  /** Varm mørk venstreside, myk overgang ut i bildet. */
+  const overlayGrad =
+    "pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_right,rgba(24,19,15,0.9)_0%,rgba(20,16,13,0.5)_24%,rgba(18,14,11,0.12)_38%,transparent_50%)]";
+
+  const ariaMeny = hurtigvalgCtaTekst(item.label);
+
   return (
     <Link
       href={item.menyHref}
-      aria-label={`${item.heroEyebrow} — ${item.heroTitle1} ${item.heroTitle2}`}
-      className={`${HURTIGVALG_CARD_KLASSE} flex w-full flex-col ${
+      aria-label={`${ariaMeny}. ${item.heroEyebrow}: ${item.heroTitle1} ${item.heroTitle2}`}
+      className={`${HURTIGVALG_CARD_KLASSE} flex w-full shrink-0 flex-col ${
         featured
-          ? "min-h-[15rem] md:min-h-[18rem] lg:min-h-[19rem]"
-          : "min-h-[15rem] md:min-h-[17.5rem] lg:min-h-[18.5rem]"
+          ? "min-h-[13.5rem] md:min-h-[16rem] lg:min-h-[17rem]"
+          : "min-h-[13.5rem] md:min-h-[15.75rem] lg:min-h-[16.75rem]"
       }`}
     >
-      <div className="absolute inset-0 z-0">
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <LvMenuCoverImage
           img={item.img}
           sizes={
@@ -115,23 +292,17 @@ function HurtigvalgMenyKort({
               ? "(max-width: 768px) 100vw, min(1024px, 100vw)"
               : "(max-width: 768px) 50vw, 400px"
           }
+          priority={coverPriority}
           className={`object-cover ${imgObj} ${HURTIGVALG_IMG_KLASSE}`}
         />
       </div>
-      <div
-        className={
-          item.key === "biff"
-            ? "pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-black/[0.52] via-black/[0.28] via-[52%] to-black/[0.06] md:via-[56%]"
-            : "pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-black/[0.86] via-black/[0.52] via-45% to-black/10 md:via-55%"
-        }
-        aria-hidden
-      />
+      <div className={overlayGrad} aria-hidden />
 
       <div
-        className={`relative z-10 flex w-full flex-1 flex-col justify-between ${
+        className={`relative z-10 flex min-h-0 w-full flex-1 flex-col justify-between ${
           featured
-            ? "min-h-[15rem] px-4 pb-6 pt-5 sm:min-h-[15.5rem] sm:px-6 sm:pb-7 sm:pt-6 md:min-h-[18rem] md:px-8 md:pb-10 md:pt-10 lg:min-h-[19rem]"
-            : "min-h-[15rem] px-3.5 pb-5 pt-4 sm:min-h-[15.5rem] sm:px-4 sm:pb-6 sm:pt-5 md:min-h-[17.5rem] md:px-5 md:pb-8 md:pt-7 lg:min-h-[18.5rem] lg:px-6"
+            ? "px-3.5 pb-5 pt-4 sm:px-5 sm:pb-6 sm:pt-5 md:px-6 md:pb-8 md:pt-8"
+            : "px-3 pb-4 pt-3.5 sm:px-3.5 sm:pb-5 sm:pt-4 md:px-4 md:pb-6 md:pt-6 lg:px-5"
         }`}
       >
         <div
@@ -142,61 +313,50 @@ function HurtigvalgMenyKort({
           }
         >
           <p
-            className={`font-black uppercase tracking-[0.26em] text-[#dcb470] ${
+            className={`font-sans font-black uppercase tracking-[0.22em] text-[#d4b878] ${
               featured ? "text-[10px] md:text-[11px]" : "text-[9px] sm:text-[10px] md:text-[10.5px]"
             }`}
           >
             {item.heroEyebrow}
           </p>
           <h2
-            className={`mt-1.5 font-display font-bold uppercase leading-[1.03] tracking-[0.04em] text-white sm:mt-2 ${
+            className={`mt-1.5 font-display font-bold uppercase leading-[1.03] tracking-[0.06em] text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.55),0_1px_2px_rgba(0,0,0,0.45)] sm:mt-2 ${
               featured
-                ? "text-[clamp(1.65rem,4.9vw,2.75rem)]"
-                : "text-[clamp(1.05rem,3.4vw,1.55rem)] md:text-[clamp(1.15rem,2.2vw,1.75rem)]"
+                ? "text-[1.65rem] sm:text-[2rem] md:text-[2.35rem] lg:text-[2.75rem]"
+                : "text-[1.05rem] sm:text-[1.15rem] md:text-xl lg:text-[1.55rem] xl:text-[1.75rem]"
             }`}
           >
             {item.heroTitle1}
           </h2>
           <h3
-            className={`mt-0.5 font-display font-bold uppercase leading-tight tracking-[0.12em] text-white/92 ${
+            className={`mt-0.5 font-display font-bold uppercase leading-tight tracking-[0.14em] text-white/96 [text-shadow:0_2px_14px_rgba(0,0,0,0.5)] ${
               featured
-                ? "text-[clamp(1.08rem,2.9vw,1.42rem)]"
-                : "text-[clamp(0.72rem,2.2vw,1.05rem)] md:text-[clamp(0.82rem,1.4vw,1.15rem)]"
+                ? "text-[1.08rem] sm:text-[1.18rem] md:text-[1.28rem] lg:text-[1.42rem]"
+                : "text-[0.72rem] sm:text-[0.82rem] md:text-[0.92rem] lg:text-[1.05rem] xl:text-[1.15rem]"
             }`}
           >
             {item.heroTitle2}
           </h3>
           <div
-            className={`mt-3 h-[2px] shrink-0 rounded-full bg-[#b58952] sm:mt-4 ${
-              featured ? "w-11 md:w-12 md:rounded-sm" : "w-9 sm:w-10 md:w-11"
+            className={`mt-2.5 h-[2px] max-w-[5.5rem] shrink-0 rounded-full bg-gradient-to-r from-[#e8cf9a] via-[#c9a063] to-transparent opacity-95 sm:mt-3 ${
+              featured ? "md:max-w-[6.25rem]" : "max-w-[4.75rem] sm:max-w-[5.25rem]"
             }`}
             aria-hidden
           />
-          {item.key !== "biff" ? (
-            <p
-              className={`mt-3 font-medium leading-snug text-white/[0.92] sm:mt-4 ${
-                featured
-                  ? "max-w-[18.5rem] text-[13px] md:text-sm md:leading-relaxed"
-                  : "max-w-none text-[10.5px] line-clamp-4 sm:text-[11px] sm:leading-relaxed md:line-clamp-3 md:text-xs"
-              }`}
-            >
-              {item.sub}
-            </p>
-          ) : null}
         </div>
 
-        <div className={`flex items-center gap-2 sm:gap-3 ${featured ? "pt-6 md:pt-8" : "pt-4 md:pt-6"}`}>
+        <div className={`flex items-center gap-2.5 sm:gap-3 ${featured ? "pt-5 md:pt-6" : "pt-3 md:pt-5"}`}>
           <span
-            className={`font-black uppercase tracking-[0.2em] text-[#dcb470] ${
+            className={`font-sans font-black uppercase tracking-[0.26em] text-[#e0cfaa] drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)] ${
               featured
-                ? "text-[10px] md:text-[11px] md:tracking-[0.22em]"
-                : "text-[9px] tracking-[0.18em] sm:text-[10px] sm:tracking-[0.2em] md:text-[10.5px]"
+                ? "text-[10px] md:text-[11px] md:tracking-[0.28em]"
+                : "text-[9px] tracking-[0.22em] sm:text-[10px] sm:tracking-[0.24em] md:text-[10.5px]"
             }`}
           >
-            {hurtigvalgCtaTekst(item.label)}
+            Se meny
           </span>
           <span
-            className={`flex shrink-0 items-center justify-center rounded-full border-[2px] border-[#c9a35c] bg-[#bf9145] text-ink shadow-[0_10px_24px_rgba(0,0,0,0.35)] ring-1 ring-black/25 transition group-hover:border-[#d4b06a] group-hover:brightness-[1.06] group-active:scale-[0.98] ${
+            className={`flex shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#ddc085] to-[#b8894a] text-[#16130f] shadow-[0_8px_22px_rgba(0,0,0,0.4)] ring-1 ring-black/25 transition-none group-active:scale-[0.97] md:transition md:duration-300 md:group-hover:from-[#e6cc90] md:group-hover:to-[#c09450] md:group-hover:shadow-[0_10px_28px_rgba(0,0,0,0.45)] ${
               featured
                 ? "h-10 w-10 md:h-11 md:w-11"
                 : "h-9 w-9 sm:h-[2.375rem] sm:w-[2.375rem] md:h-10 md:w-10"
@@ -215,8 +375,9 @@ function HurtigvalgMenyKort({
 }
 
 export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean } = {}) {
+  const { variant: uiVariant } = useUiVariant();
+  const enhancedUi = uiVariant === "enhanced";
   const [menuOpen, setMenuOpen] = useState(false);
-  const [introKontaktTab, setIntroKontaktTab] = useState<"ring" | "kart">("ring");
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -237,32 +398,6 @@ export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean 
       id="hjem"
       className={`relative overflow-x-hidden text-[#ece7df] ${synkMenyBakgrunn ? "bg-transparent" : "bg-background"}`}
     >
-      <motion.div
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
-        className={`sticky top-0 z-[103] flex w-full items-center justify-between gap-3 overflow-visible border-b border-accent/25 px-5 pb-4 pt-[max(0.75rem,env(safe-area-inset-top))] shadow-[0_10px_28px_rgba(0,0,0,0.28)] md:px-10 md:pb-5 ${
-          synkMenyBakgrunn ? "backdrop-blur-md" : "bg-background"
-        }`}
-        style={synkMenyBakgrunn ? { backgroundColor: FORSIDE_PLAKAT_TOPBAR_BG } : undefined}
-      >
-        <Logo />
-        <button
-          type="button"
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-expanded={menuOpen}
-          aria-controls="mobil-meny"
-          aria-label={menuOpen ? "Lukk meny" : "Åpne meny"}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-sunken text-[#ece7df] shadow-card transition hover:border-accent/45 hover:bg-raised active:scale-95"
-        >
-          {menuOpen ? (
-            <X className="h-4 w-4" strokeWidth={2.25} />
-          ) : (
-            <Menu className="h-4 w-4" strokeWidth={2} />
-          )}
-        </button>
-      </motion.div>
-
       <AnimatePresence>
         {menuOpen ? (
           <motion.div
@@ -285,7 +420,7 @@ export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean 
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 34 }}
-              className="absolute right-0 top-0 flex h-[100dvh] w-[min(100vw,18rem)] flex-col border-l border-accent/15 bg-sunken shadow-2xl"
+              className="absolute right-0 top-0 flex h-[100svh] w-[min(100vw,18rem)] flex-col border-l border-accent/15 bg-sunken shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="border-b border-accent/15 px-4 py-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
@@ -333,22 +468,23 @@ export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean 
         ) : null}
       </AnimatePresence>
 
-      {/* Hero — fotobakgrunn (`public/images/hr.png`, se IMG.bg5) */}
+      {/* Hero — fullskjerm bak topplinje; bilde `IMG.hero1` (lop1.png); lg som før */}
       <div className="border-y border-[#b58952]/35">
         <div
-          className={`relative overflow-hidden bg-[#453a32] ${
+          className={`relative flex flex-col overflow-x-clip overflow-y-visible bg-[#453a32] ${
             synkMenyBakgrunn
-              ? "min-h-[min(380px,58dvh)] lg:min-h-[min(600px,62dvh)]"
-              : "min-h-[min(320px,50dvh)] lg:min-h-[min(520px,55dvh)]"
+              ? "max-lg:min-h-[100svh] lg:min-h-[min(600px,62svh)]"
+              : "max-lg:min-h-[100svh] lg:min-h-[min(520px,55svh)]"
           }`}
         >
-          <div className="pointer-events-none absolute inset-0 z-0">
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#453a32]">
             <Image
-              src={IMG.bg5}
+              src={IMG.hero1}
               alt=""
               fill
-              className="object-cover object-[center_40%]"
+              className="object-cover object-[center_74%] lg:object-[center_62%]"
               sizes="100vw"
+              priority
               unoptimized
             />
           </div>
@@ -373,173 +509,143 @@ export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean 
             />
           ) : null}
           <div
-            className={`relative z-10 flex w-full flex-col gap-6 ${
-              synkMenyBakgrunn
-                ? "min-h-[min(380px,58dvh)] items-center justify-end px-5 pb-8 pt-8 text-center md:px-8 md:pb-10 md:pt-10 lg:min-h-[min(600px,62dvh)] lg:px-10 lg:pb-12 lg:pt-12"
-                : "min-h-[min(320px,50dvh)] items-stretch justify-end px-6 pb-14 pt-8 lg:min-h-[min(520px,55dvh)] lg:px-12 lg:pb-20 lg:pt-10"
+            className={`relative z-10 flex w-full flex-col max-lg:min-h-[100svh] ${
+              synkMenyBakgrunn ? "lg:min-h-[min(600px,62svh)]" : "lg:min-h-[min(520px,55svh)]"
             }`}
           >
-            {synkMenyBakgrunn ? (
-              <div className="flex w-full max-w-md flex-col items-center gap-3">
-                <Link href="/meny" className={HERO_MENY_CTA_KLASSE}>
-                  <BookOpen className="h-4 w-4 shrink-0" strokeWidth={2.25} />
-                  Se vår meny
-                </Link>
-              </div>
-            ) : (
-              <div className="flex w-full flex-col gap-2">
-                <Link href="/meny" className={HERO_MENY_CTA_KLASSE_FULL_BREDDE}>
-                  <BookOpen className="h-4 w-4 shrink-0" strokeWidth={2.25} />
-                  Se vår meny
-                </Link>
-              </div>
-            )}
+            <div
+              className={`relative z-[103] flex w-full shrink-0 items-center justify-between gap-3 overflow-visible border-b border-accent/25 px-5 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] md:px-10 md:pb-4 ${
+                synkMenyBakgrunn ? "" : "bg-background"
+              }`}
+              style={synkMenyBakgrunn ? { backgroundColor: FORSIDE_PLAKAT_TOPBAR_BG } : undefined}
+            >
+              <Logo />
+              <button
+                type="button"
+                onClick={() => setMenuOpen((o) => !o)}
+                aria-expanded={menuOpen}
+                aria-controls="mobil-meny"
+                aria-label={menuOpen ? "Lukk meny" : "Åpne meny"}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-sunken text-[#ece7df] shadow-card transition hover:border-accent/45 hover:bg-raised active:scale-95"
+              >
+                {menuOpen ? (
+                  <X className="h-4 w-4" strokeWidth={2.25} />
+                ) : (
+                  <Menu className="h-4 w-4" strokeWidth={2} />
+                )}
+              </button>
+            </div>
+
+            <div
+              className={`flex min-h-0 w-full flex-1 flex-col ${
+                synkMenyBakgrunn
+                  ? "items-center px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2 text-center md:px-8 md:pb-7 md:pt-3 lg:px-10 lg:pb-9 lg:pt-6"
+                  : "items-stretch px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-3 lg:px-12 lg:pb-14 lg:pt-6"
+              }`}
+            >
+              <HeroMobilReferanseOppsett />
+            </div>
           </div>
         </div>
       </div>
 
       <section
         aria-labelledby="forside-intro-heading"
-        className="border-t border-[#b58952]/35 bg-[#453a32] pb-[calc(2.25rem+env(safe-area-inset-bottom,0px))] text-[#e8e2da] lg:pb-0"
+        className="border-t border-[#b58952]/35 bg-[#453a32] pb-4 pt-0 text-[#e8e2da] md:pb-5 md:pt-0 lg:pb-6"
       >
-        <ScrollReveal className="mx-auto max-w-2xl rounded-none px-4 py-4 backdrop-blur-[12px] md:px-8 md:py-5">
-          <div className="space-y-2 rounded-none bg-transparent text-center font-serif md:space-y-2.5">
-          <p className="text-xs font-semibold uppercase tracking-[0.26em] text-accent md:text-sm">
-            {SITE.forsideIntroEyebrow}
-          </p>
-          <h1
-            id="forside-intro-heading"
-            className="text-balance text-2xl font-semibold leading-[1.15] tracking-tight text-[#faf7f2] [text-shadow:0_1px_2px_rgba(0,0,0,0.35)] sm:text-3xl md:text-[2.15rem]"
-          >
-            Velkommen til {SITE.name}
-          </h1>
-          <div
-            className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[0.8rem] tabular-nums text-[#f0ebe5] [text-shadow:0_1px_2px_rgba(0,0,0,0.25)] sm:text-sm"
-            role="group"
-            aria-label={`${SITE.rating} av 5 på Google, basert på ${SITE.reviewCount} vurderinger`}
-          >
-            <StarsRow value={parseRatingDisplay(SITE.rating)} size="sm" />
-            <span className="font-semibold text-accent">{SITE.rating}</span>
-            <span className="text-[#d8d0c8]">·</span>
-            <a
-              href={SITE.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-[#e8dfd5] underline decoration-[#b58952]/50 underline-offset-2 transition hover:text-[#faf7f2] hover:decoration-accent"
-            >
-              {SITE.reviewCount} vurderinger på Google
-            </a>
-          </div>
-          <p className="text-base font-medium leading-relaxed text-[#f3efe8] [font-family:Times,'Times_New_Roman',Georgia,serif] [text-shadow:0_1px_2px_rgba(0,0,0,0.28)]">
-            {SITE.forsideIntro}
-          </p>
-
-          <div className="mx-auto mt-5 flex w-full max-w-xs flex-col gap-3">
+        <ScrollReveal className="mx-auto max-w-2xl px-4 py-5 md:px-8 md:py-7">
+          <div className="rounded-2xl border border-white/[0.08] border-b-black/40 bg-[#4e4a47] px-4 py-5 shadow-[0_14px_36px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.06)] md:px-6 md:py-6">
             <div
-              className="flex w-full gap-2"
-              role="tablist"
-              aria-label="Ring oss eller se kart"
+              className={`text-center font-serif ${
+                enhancedUi ? "space-y-2.5 md:space-y-4" : "space-y-1.5 md:space-y-2"
+              }`}
             >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={introKontaktTab === "ring"}
-                aria-controls="intro-kontakt-panel"
-                id="intro-tab-ring"
-                onClick={() => setIntroKontaktTab("ring")}
-                className={
-                  introKontaktTab === "ring"
-                    ? HERO_MENY_CTA_KLASSE_AKTIV_DELT
-                    : HERO_MENY_CTA_KLASSE_INAKTIV_DELT
-                }
+              <p
+                className={`text-xs font-semibold uppercase tracking-[0.26em] md:text-sm ${
+                  enhancedUi
+                    ? "text-[#e8cf94] [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]"
+                    : "text-accent"
+                }`}
               >
-                Ring oss
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={introKontaktTab === "kart"}
-                aria-controls="intro-kontakt-panel"
-                id="intro-tab-kart"
-                onClick={() => setIntroKontaktTab("kart")}
-                className={
-                  introKontaktTab === "kart"
-                    ? HERO_MENY_CTA_KLASSE_AKTIV_DELT
-                    : HERO_MENY_CTA_KLASSE_INAKTIV_DELT
-                }
+                {SITE.forsideIntroEyebrow}
+              </p>
+              <h2
+                id="forside-intro-heading"
+                className="text-balance text-xl font-semibold leading-snug tracking-tight text-[#faf7f2] [text-shadow:0_1px_2px_rgba(0,0,0,0.35)] sm:text-2xl md:text-[1.85rem] md:leading-snug"
               >
-                Kart
-              </button>
-            </div>
-
-            <div
-              id="intro-kontakt-panel"
-              role="tabpanel"
-              aria-labelledby={introKontaktTab === "ring" ? "intro-tab-ring" : "intro-tab-kart"}
-              className="w-full"
-            >
-              {introKontaktTab === "ring" ? (
-                <a href={SITE.phoneHref} className={`${HERO_MENY_CTA_KLASSE} mx-auto`}>
-                  <Phone className="h-4 w-4 shrink-0" strokeWidth={2.25} aria-hidden />
-                  <span className="font-geist-mono tabular-nums tracking-wide">
-                    {SITE.phoneDisplay}
-                  </span>
+                {SITE.forsideIntroHeading}
+              </h2>
+              <div
+                className={`flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[0.8rem] tabular-nums text-[#f0ebe5] [text-shadow:0_1px_2px_rgba(0,0,0,0.25)] sm:text-sm ${
+                  enhancedUi ? "mt-1" : ""
+                }`}
+                role="group"
+                aria-label={`${SITE.rating} av 5 på Google, basert på ${SITE.reviewCount} vurderinger`}
+              >
+                <StarsRow value={parseRatingDisplay(SITE.rating)} size="sm" />
+                <span
+                  className={`font-semibold ${enhancedUi ? "text-[#edc988]" : "text-accent"}`}
+                >
+                  {SITE.rating}
+                </span>
+                <span className="text-[#d8d0c8]">·</span>
+                <a
+                  href={enhancedUi ? SITE.googleReviewsListingUrl : SITE.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={
+                    enhancedUi
+                      ? "font-medium text-[#f0ebe5] underline decoration-[#b58952]/55 underline-offset-2 transition hover:text-[#faf7f2] hover:decoration-accent"
+                      : "font-medium text-[#e8dfd5] underline decoration-[#b58952]/50 underline-offset-2 transition hover:text-[#faf7f2] hover:decoration-accent"
+                  }
+                >
+                  {SITE.reviewCount} vurderinger på Google
                 </a>
-              ) : (
-                <div className="mx-auto w-full max-w-xs overflow-hidden rounded-md border border-accent/50">
-                  <div className="relative aspect-[16/10] w-full bg-[#2a2520]">
-                    <iframe
-                      title="Kart — Bjerkvik Grill"
-                      src={MAP_EMBED_FORSIDE}
-                      className="absolute inset-0 h-full w-full brightness-[0.88] contrast-[1.02] saturate-[0.95]"
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                    />
-                  </div>
-                  <a
-                    href={SITE.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={HERO_MENY_CTA_KLASSE_KART_NEDRE}
-                  >
-                    <MapPin className="h-4 w-4 shrink-0" aria-hidden />
-                    Åpne i Google Maps
-                  </a>
-                </div>
-              )}
+              </div>
+              {enhancedUi ? (
+                <p className="text-[13px] font-medium leading-relaxed text-[#dfd6cc]/95">
+                  {SITE.forsideOrderHint}
+                </p>
+              ) : null}
+              <p
+                className={`text-base font-medium leading-relaxed text-[#f3efe8] [font-family:Times,'Times_New_Roman',Georgia,serif] [text-shadow:0_1px_2px_rgba(0,0,0,0.28)] ${
+                  enhancedUi ? "pt-1" : ""
+                }`}
+              >
+                {SITE.forsideIntro}
+              </p>
             </div>
-          </div>
           </div>
         </ScrollReveal>
       </section>
 
       <section
         aria-label="Menykategorier — hurtigvalg"
-        className={`space-y-2 px-4 pb-3 pt-1 md:space-y-2.5 md:px-8 md:pb-4 md:pt-1.5 ${synkMenyBakgrunn ? "bg-transparent" : "bg-background"}`}
+        className={`space-y-2 px-4 pb-4 pt-4 md:space-y-2 md:px-8 md:pb-5 md:pt-4 ${synkMenyBakgrunn ? "bg-transparent" : "bg-background"}`}
       >
-        <div className="flex flex-col gap-2 md:gap-2.5">
-          <ScrollReveal y={20} delay={0}>
-            <HurtigvalgMenyKort item={LV_MENU[0]} variant="featured" />
+        <div className="flex flex-col gap-3.5 md:gap-4">
+          <ScrollReveal delay={0}>
+            <HurtigvalgMenyKort item={LV_MENU[0]} variant="featured" coverPriority />
           </ScrollReveal>
-          <div className="grid grid-cols-2 gap-2 md:gap-2.5">
-            <ScrollReveal y={18} delay={0.06}>
-              <HurtigvalgMenyKort item={LV_MENU[1]} variant="half" />
+          <div className="grid grid-cols-2 gap-3 md:gap-4">
+            <ScrollReveal delay={0.06}>
+              <HurtigvalgMenyKort item={LV_MENU[1]} variant="half" coverPriority />
             </ScrollReveal>
-            <ScrollReveal y={18} delay={0.1}>
-              <HurtigvalgMenyKort item={LV_MENU[2]} variant="half" />
+            <ScrollReveal delay={0.1}>
+              <HurtigvalgMenyKort item={LV_MENU[2]} variant="half" coverPriority />
             </ScrollReveal>
           </div>
-          <ScrollReveal y={20} delay={0.08}>
-            <HurtigvalgMenyKort item={HURTIGVALG_BIFF_BANNER} variant="featured" />
+          <ScrollReveal delay={0.08}>
+            <HurtigvalgMenyKort item={HURTIGVALG_BIFF_BANNER} variant="featured" coverPriority />
           </ScrollReveal>
         </div>
       </section>
 
       {/* Våre favoritter — horisontale firkantede kort (kort i full bredde mot skjermkant) */}
-      <section className="border-t border-[#b58952]/35 pb-4 pt-6" aria-label="Våre favoritter">
-        <ScrollReveal className="mb-3 px-4 md:mb-4 md:px-8" y={10} delay={0}>
+      <section className="border-t border-[#b58952]/35 pb-5 pt-6 md:pb-6 md:pt-8" aria-label="Våre favoritter">
+        <ScrollReveal className="mb-2 px-4 md:mb-3 md:px-8" delay={0}>
           <p
-            className="inline-block px-1 font-display text-xl font-semibold uppercase tracking-[0.08em] text-[#f2ebe3] [transform:translateZ(0)] md:text-2xl"
+            className="inline-block px-1 font-display text-xl font-semibold uppercase tracking-[0.08em] text-[#f2ebe3] md:text-2xl"
             style={{
               textShadow: `
                 0 1px 0 rgba(255,255,255,0.04),
@@ -551,8 +657,7 @@ export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean 
           </p>
         </ScrollReveal>
         <ScrollReveal
-          className="no-scrollbar flex touch-pan-x gap-3 overflow-x-auto pb-1 ps-[max(0px,env(safe-area-inset-left))] pe-[max(0px,env(safe-area-inset-right))]"
-          y={18}
+          className="no-scrollbar flex touch-pan-x gap-3 overflow-x-auto overscroll-x-contain pb-1 ps-[max(0px,env(safe-area-inset-left))] pe-[max(0px,env(safe-area-inset-right))]"
           delay={0.05}
         >
           {LV_MENU.map((c) =>
@@ -620,8 +725,8 @@ export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean 
         </ScrollReveal>
       </section>
 
-      <div className="pb-8 pt-2">
-        <ScrollReveal className="mx-auto max-w-md px-5 md:px-8" y={14} delay={0.04}>
+      <div className="pb-7 pt-3 md:pb-8 md:pt-4">
+        <ScrollReveal className="mx-auto max-w-md px-5 md:px-8" delay={0.04}>
           <Link
             href="/meny"
             aria-label="Se hele menyen"

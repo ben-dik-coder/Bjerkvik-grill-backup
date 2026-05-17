@@ -13,8 +13,10 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
+  /* La nettleseren bruke vanlig scroll-forankring — global `overflow-anchor: none` kan gi rare vertikale rykk under scrolling */
+  /* `smooth` kan gi ekstra kompositor-jobb på mobil — native scrolling er roligere */
+  scroll-behavior: auto;
+  scroll-padding-bottom: env(safe-area-inset-bottom, 0px);
   max-width: 100%;
   overflow-x: clip;
   /* Unngå at iOS zoomer/justere tekst voldsomt ved rotasjon */
@@ -38,9 +40,9 @@ body {
   max-width: 100%;
   overflow-x: clip;
   overscroll-behavior-x: none;
-  /* iOS Safari: 100vh er ofte «for høyt»; 100dvh følger synlig viewport */
+  /* `dvh` endrer seg når Safari skjuler/viser URL-linje → hele siden kan hoppe. `svh` er stabilere. */
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
 }
 
 @layer utilities {

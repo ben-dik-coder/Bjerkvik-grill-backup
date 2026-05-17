@@ -2,23 +2,31 @@
   "name": "bjerkvik-grill",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20.0.0 <24.0.0",
+    "npm": ">=10.0.0"
+  },
   "scripts": {
     "kill:3002": "bash -c 'p=$(lsof -tiTCP:3002 -sTCP:LISTEN 2>/dev/null); [ -n \"$p\" ] && kill -9 $p || true'",
-    "dev": "npm run kill:3002 && cross-env NEXT_DEV_CACHE=1 next dev --turbopack -p 3002",
-    "dev:lan": "npm run kill:3002 && cross-env NEXT_DEV_CACHE=1 next dev --turbopack -p 3002 --hostname 0.0.0.0",
-    "dev:webpack": "npm run kill:3002 && cross-env NEXT_DEV_CACHE=1 next dev -p 3002",
-    "dev:clean": "npm run kill:3002 && rm -rf .next-dev && cross-env NEXT_DEV_CACHE=1 next dev --turbopack -p 3002",
+    "dev": "node ./scripts/check-node.mjs && npm run kill:3002 && NEXT_DEV_CACHE=1 next dev -p 3002 --hostname 0.0.0.0",
+    "dev:turbo": "node ./scripts/check-node.mjs && npm run kill:3002 && NEXT_DEV_CACHE=1 next dev --turbopack -p 3002 --hostname 0.0.0.0",
+    "dev:lan": "node ./scripts/check-node.mjs && npm run kill:3002 && NEXT_DEV_CACHE=1 next dev -p 3002 --hostname 0.0.0.0",
+    "dev:webpack": "node ./scripts/check-node.mjs && npm run kill:3002 && NEXT_DEV_CACHE=1 next dev -p 3002 --hostname 0.0.0.0",
+    "dev:clean": "node ./scripts/check-node.mjs && npm run kill:3002 && rm -rf .next-dev && NEXT_DEV_CACHE=1 next dev -p 3002 --hostname 0.0.0.0",
+    "dev:webpack:clean": "node ./scripts/check-node.mjs && npm run kill:3002 && rm -rf .next-dev && NEXT_DEV_CACHE=1 next dev -p 3002 --hostname 0.0.0.0",
+    "dev:poll": "node ./scripts/check-node.mjs && npm run kill:3002 && NEXT_DEV_CACHE=1 WATCHPACK_POLLING=true next dev -p 3002 --hostname 0.0.0.0",
     "clean": "rm -rf .next .next-dev",
-    "build": "cross-env NEXT_DEV_CACHE=0 next build",
-    "start": "cross-env NEXT_DEV_CACHE=0 next start -p 3002",
-    "demo": "cross-env NEXT_DEV_CACHE=0 next build && cross-env NEXT_DEV_CACHE=0 next start -p 3002",
-    "lint": "cross-env NEXT_DEV_CACHE=0 next lint"
+    "build": "node ./scripts/check-node.mjs && NEXT_DEV_CACHE=0 next build",
+    "start": "node ./scripts/check-node.mjs && NEXT_DEV_CACHE=0 next start -p 3002",
+    "demo": "node ./scripts/check-node.mjs && NEXT_DEV_CACHE=0 next build && NEXT_DEV_CACHE=0 next start -p 3002",
+    "lint": "node ./scripts/check-node.mjs && NEXT_DEV_CACHE=0 next lint",
+    "postinstall": "node ./scripts/postinstall-patches.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",
     "geist": "^1.7.0",
     "lucide-react": "^1.14.0",
-    "next": "15.5.18",
+    "next": "^15.5.18",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -30,6 +38,7 @@
     "cross-env": "^10.1.0",
     "eslint": "^9",
     "eslint-config-next": "15.5.18",
+    "patch-package": "^8.0.1",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"

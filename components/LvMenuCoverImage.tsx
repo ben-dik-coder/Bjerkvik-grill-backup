@@ -6,15 +6,26 @@ export function LvMenuCoverImage({
   img,
   sizes,
   className = "object-cover",
+  priority = false,
 }: {
   img: MenuKortCoverImgSrc;
   sizes: string;
   className?: string;
+  /** Forside hurtigvalg: sett true for å unngå sen dekoding som flytter layout under scroll */
+  priority?: boolean;
 }) {
   if (img == null) {
     return null;
   }
   return (
-    <Image src={img} alt="" fill sizes={sizes} className={`z-0 ${className}`} unoptimized />
+    <Image
+      src={img}
+      alt=""
+      fill
+      sizes={sizes}
+      priority={priority}
+      className={`z-0 ${className}`}
+      unoptimized
+    />
   );
 }

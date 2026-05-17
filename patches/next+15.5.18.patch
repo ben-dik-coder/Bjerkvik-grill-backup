@@ -1,0 +1,17 @@
+diff --git a/node_modules/next/dist/bin/next b/node_modules/next/dist/bin/next
+index 1bddebc..5d7830e 100755
+--- a/node_modules/next/dist/bin/next
++++ b/node_modules/next/dist/bin/next
+@@ -6,7 +6,11 @@ Object.defineProperty(exports, "__esModule", {
+ require("../server/require-hook");
+ const _commander = require("next/dist/compiled/commander");
+ const _log = require("../build/output/log");
+-const _semver = /*#__PURE__*/ _interop_require_default(require("next/dist/compiled/semver"));
++/** Støtt både CJS- og default-eksport av compiled semver (unngår «satisfies is not a function» på enkelte Node 22/ødelagt install). */
++const _semverMod = require("next/dist/compiled/semver");
++const _semver = {
++    default: typeof _semverMod.satisfies === "function" ? _semverMod : _interop_require_default(_semverMod).default
++};
+ const _picocolors = require("../lib/picocolors");
+ const _formatclihelpoutput = require("../lib/format-cli-help-output");
+ const _constants = require("../lib/constants");
