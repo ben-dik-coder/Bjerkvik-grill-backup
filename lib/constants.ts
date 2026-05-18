@@ -60,6 +60,8 @@ export const IMG = {
   hero1: "/images/lop1.png",
   /** Forside hero-bakgrunn (full bredde) — fil: `public/images/gmm.png` */
   bg5: "/images/gmm.png",
+  /** Flam-stemning bak «Våre favoritter»-kort — nedtonert, samme bilde på alle */
+  favorittKortStemning: "/images/flam.png",
   burgerCat:
     "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=85&auto=format&fit=crop",
   sushiCat:

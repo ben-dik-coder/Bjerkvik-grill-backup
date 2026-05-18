@@ -119,16 +119,21 @@ function HeroMobilReferanseOppsett() {
   const addrRest = addrParts.slice(1).join(", ");
 
   const punktKlasser =
-    "flex items-center gap-1 font-display text-[8px] font-bold uppercase tracking-[0.14em] text-[#C59D5F] sm:text-[9px] sm:tracking-[0.16em]";
+    "flex items-center gap-1 font-display text-[9px] font-bold uppercase tracking-[0.14em] text-[#e8cf9a] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] sm:text-[10px] sm:tracking-[0.16em]";
+
+  /** Stripe under hero: Manrope + bred tracking — unngår «inntrykt» Oswald i små etiketter */
+  const infoStripeTitleKlasser =
+    "font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-[#e8cf9a] sm:text-[11px]";
 
   return (
-    <div className="mx-auto flex min-h-0 w-full max-w-[min(100%,26rem)] flex-1 flex-col justify-center gap-4 px-1 py-2 sm:max-w-md md:gap-5 md:py-3 lg:max-w-xl">
+    <div className="mx-auto flex min-h-0 w-full max-w-[min(100%,26rem)] flex-col gap-[min(28vh,14rem)] px-1 py-2 max-lg:flex-none max-lg:justify-start sm:max-w-md sm:gap-[min(32vh,16rem)] md:gap-[min(34vh,18rem)] md:py-3 lg:flex-1 lg:justify-center lg:max-w-xl lg:gap-44">
+      <div className="rounded-2xl bg-[rgba(12,10,9,0.58)] px-4 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_12px_40px_rgba(0,0,0,0.35)] ring-1 ring-black/35 sm:px-5 sm:py-6">
       <div className="flex flex-col items-center text-center">
-        <p className="font-display text-[10px] font-bold uppercase tracking-[0.28em] text-[#C59D5F] sm:text-[11px]">
+        <p className="font-display text-[11px] font-bold uppercase tracking-[0.26em] text-[#e8cf9a] [text-shadow:0_1px_3px_rgba(0,0,0,0.65)] sm:text-xs">
           Velkommen til
         </p>
 
-        <h1 className="mt-3 max-w-[min(100%,20rem)] font-display text-[1.85rem] font-black uppercase leading-[1.05] tracking-[0.02em] text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.55),0_1px_0_rgba(0,0,0,0.35)] sm:text-[2.05rem] md:text-[2.25rem] lg:text-[2.45rem]">
+        <h1 className="mt-3 max-w-[min(100%,20rem)] font-display text-[1.85rem] font-black uppercase leading-[1.05] tracking-[0.02em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.72),0_1px_3px_rgba(0,0,0,0.55)] sm:text-[2.05rem] md:text-[2.25rem] lg:text-[2.45rem]">
           <span className="inline-block">{titleLead}</span>{" "}
           <span className="relative inline-block pb-1">
             {titleLast}
@@ -139,16 +144,16 @@ function HeroMobilReferanseOppsett() {
           </span>
         </h1>
 
-        <p className="mt-4 max-w-[min(100%,22rem)] px-1 text-[13px] font-medium leading-snug text-white sm:text-sm">
+        <p className="mt-4 max-w-[min(100%,22rem)] px-1 text-[14px] font-medium leading-relaxed text-white/95 [text-shadow:0_1px_4px_rgba(0,0,0,0.75),0_0_20px_rgba(0,0,0,0.35)] sm:text-[15px]">
           Ekte grill, pizza og kebab laget med{" "}
-          <span className="font-semibold text-[#C59D5F]">
+          <span className="font-semibold text-[#f0d9a8]">
             kjærlighet
           </span>{" "}
           i Bjerkvik.
         </p>
 
         <div
-          className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 px-1 text-[#C59D5F]"
+          className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 px-1"
           role="group"
           aria-label="Kvaliteter"
         >
@@ -156,14 +161,14 @@ function HeroMobilReferanseOppsett() {
             <Leaf className="size-3 shrink-0 opacity-95 sm:size-3.5" strokeWidth={2} aria-hidden />
             Ferske råvarer
           </span>
-          <span className="text-[10px] font-bold text-white/55" aria-hidden>
+          <span className="text-[11px] font-bold text-white/65 [text-shadow:0_1px_2px_rgba(0,0,0,0.8)]" aria-hidden>
             ·
           </span>
           <span className={punktKlasser}>
             <Flame className="size-3 shrink-0 opacity-95 sm:size-3.5" strokeWidth={2} aria-hidden />
             Grillet med omsorg
           </span>
-          <span className="text-[10px] font-bold text-white/55" aria-hidden>
+          <span className="text-[11px] font-bold text-white/65 [text-shadow:0_1px_2px_rgba(0,0,0,0.8)]" aria-hidden>
             ·
           </span>
           <span className={punktKlasser}>
@@ -172,8 +177,9 @@ function HeroMobilReferanseOppsett() {
           </span>
         </div>
       </div>
+      </div>
 
-      <div className="flex flex-col gap-2 sm:gap-2.5 md:gap-3">
+      <div className="flex flex-col gap-3 sm:gap-4 md:gap-5">
         <div className="flex w-full flex-row items-stretch justify-center gap-2.5 sm:gap-3">
         <Link
           href="/meny"
@@ -203,22 +209,22 @@ function HeroMobilReferanseOppsett() {
         <div className="grid grid-cols-3 divide-x divide-white/[0.12]">
           <div className="flex flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
             <Clock className="size-[18px] text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
-            <p className="font-display text-[8px] font-bold uppercase tracking-[0.16em] text-[#C59D5F] sm:text-[9px]">
+            <p className={infoStripeTitleKlasser}>
               Åpningstider
             </p>
             {opening.mode === "uniform" ? (
               <>
-                <p className="text-[11px] font-semibold leading-tight text-white sm:text-xs">{opening.label}</p>
-                <p className="text-[11px] font-medium tabular-nums leading-tight text-white/92 sm:text-xs">
+                <p className="text-[12px] font-semibold leading-tight text-white sm:text-[13px]">{opening.label}</p>
+                <p className="text-[12px] font-medium tabular-nums leading-tight text-white/95 sm:text-[13px]">
                   {opening.timeLine}
                 </p>
               </>
             ) : (
               <>
-                <p className="text-[10px] font-semibold leading-tight text-white sm:text-[11px]">
-                  <span className="text-[#C59D5F]">{opening.label}</span> {opening.dayLine}
+                <p className="text-[11px] font-semibold leading-tight text-white sm:text-[12px]">
+                  <span className="text-[#e8cf9a]">{opening.label}</span> {opening.dayLine}
                 </p>
-                <p className="text-[11px] font-medium tabular-nums leading-tight text-white/92 sm:text-xs">
+                <p className="text-[12px] font-medium tabular-nums leading-tight text-white/95 sm:text-[13px]">
                   {opening.timeLine}
                 </p>
               </>
@@ -227,23 +233,23 @@ function HeroMobilReferanseOppsett() {
 
           <div className="flex flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
             <ShoppingBag className="size-[18px] text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
-            <p className="font-display text-[8px] font-bold uppercase tracking-[0.16em] text-[#C59D5F] sm:text-[9px]">
+            <p className={infoStripeTitleKlasser}>
               Takeaway
             </p>
-            <p className="text-[11px] font-semibold leading-tight text-white sm:text-xs">Rask henting</p>
-            <p className="text-[11px] font-medium leading-tight text-white/88 sm:text-xs">– klar når du er!</p>
+            <p className="text-[12px] font-semibold leading-tight text-white sm:text-[13px]">Rask henting</p>
+            <p className="text-[12px] font-medium leading-tight text-white/92 sm:text-[13px]">– klar når du er!</p>
           </div>
 
           <div className="flex flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
             <MapPin className="size-[18px] text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
-            <p className="font-display text-[8px] font-bold uppercase tracking-[0.16em] text-[#C59D5F] sm:text-[9px]">
+            <p className={infoStripeTitleKlasser}>
               Finn oss
             </p>
-            <p className="max-w-[6.5rem] text-[11px] font-semibold leading-snug text-white sm:max-w-none sm:text-xs">
+            <p className="max-w-[6.5rem] text-[12px] font-semibold leading-snug text-white sm:max-w-none sm:text-[13px]">
               {addrStreet}
             </p>
             {addrRest ? (
-              <p className="text-[11px] font-medium tabular-nums leading-snug text-white/88 sm:text-xs">{addrRest}</p>
+              <p className="text-[12px] font-medium tabular-nums leading-snug text-white/92 sm:text-[13px]">{addrRest}</p>
             ) : null}
           </div>
         </div>
@@ -730,15 +736,20 @@ export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean 
           <Link
             href="/meny"
             aria-label="Se hele menyen"
-            className="flex min-h-[48px] items-center justify-between gap-3 rounded-md border border-accent bg-accent px-6 py-3 text-ink shadow-none transition hover:brightness-105 active:scale-[0.99]"
+            className="flex min-h-[48px] w-full items-center justify-between gap-3 rounded-full bg-[#C59D5F] px-5 py-2.5 text-[11px] font-black uppercase tracking-[0.14em] text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] ring-1 ring-black/10 transition hover:brightness-[1.06] active:scale-[0.99] sm:min-h-[52px] sm:px-6 sm:py-3 sm:text-xs sm:tracking-[0.16em]"
           >
             <span className="flex min-w-0 items-center gap-2">
-              <BookOpen className="h-4 w-4 shrink-0" strokeWidth={2.25} aria-hidden />
-              <span className="min-w-0 truncate text-xs font-bold uppercase tracking-wide text-ink">
+              <BookOpen className="h-4 w-4 shrink-0 text-white" strokeWidth={2.25} aria-hidden />
+              <span className="min-w-0 truncate font-black uppercase tracking-[0.14em] text-white sm:tracking-[0.16em]">
                 Se hele menyen
               </span>
             </span>
-            <ChevronRight className="h-5 w-5 shrink-0 text-ink" aria-hidden />
+            <span
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white shadow-inner ring-1 ring-black/10"
+              aria-hidden
+            >
+              <ChevronRight className="size-[15px] shrink-0 text-[#8a6838]" strokeWidth={2.75} />
+            </span>
           </Link>
         </ScrollReveal>
       </div>

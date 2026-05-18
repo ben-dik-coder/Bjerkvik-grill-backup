@@ -6,6 +6,7 @@ import {
   pizza,
   snadderItems,
 } from "@/lib/meny-data";
+import { IMG } from "@/lib/constants";
 
 const GRAIN_SVG =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='3' cy='3' r='1'/%3E%3Ccircle cx='60' cy='30' r='1'/%3E%3Ccircle cx='120' cy='80' r='1'/%3E%3Ccircle cx='90' cy='140' r='1'/%3E%3Ccircle cx='30' cy='100' r='1'/%3E%3C/g%3E%3C/svg%3E\")";
@@ -21,8 +22,6 @@ export type FavorittMenyKortProps = {
   priceLines?: readonly { label: string; amount: number }[];
   accent: "flame" | "pizza";
   tags: readonly { kind: "leaf" | "alert"; text: string }[];
-  /** Bildebakgrunn som fyller hele kortet; tekst ligges oppå. */
-  coverSrc?: string;
 };
 
 export function FavorittMenyKort({
@@ -34,73 +33,50 @@ export function FavorittMenyKort({
   priceLines,
   accent,
   tags,
-  coverSrc,
 }: FavorittMenyKortProps) {
-  const medFoto = coverSrc != null && coverSrc.length > 0;
-
-  const contentShellKlasser = [
-    "relative z-[3] flex h-full min-h-0 w-full flex-1 flex-col overflow-y-auto px-2.5 py-2.5 sm:px-3 sm:py-3 md:px-4 md:py-4",
-    medFoto ? "" : "bg-gradient-to-b from-white/[0.14] to-white/[0.055]",
-  ].join(" ");
+  const contentShellKlasser =
+    "relative z-[3] flex h-full min-h-0 w-full flex-1 flex-col overflow-y-auto bg-gradient-to-b from-black/[0.28] to-black/[0.12] px-2.5 py-2.5 sm:px-3 sm:py-3 md:px-4 md:py-4";
 
   const tittelKlasser =
-    medFoto
-      ? "font-display text-[clamp(1.35rem,6vw,2.35rem)] font-bold uppercase leading-[0.88] tracking-[0.02em] text-[#fff9ef] [text-shadow:0_2px_14px_rgba(0,0,0,0.65)] sm:text-[clamp(1.45rem,5.5vw,2.5rem)]"
-      : "font-display text-[clamp(1.35rem,6vw,2.35rem)] font-bold uppercase leading-[0.88] tracking-[0.02em] text-[#fff9ef] sm:text-[clamp(1.45rem,5.5vw,2.5rem)]";
+    "font-display text-[clamp(1.35rem,6vw,2.35rem)] font-bold uppercase leading-[0.88] tracking-[0.02em] text-[#fff9ef] [text-shadow:0_2px_12px_rgba(0,0,0,0.5)] sm:text-[clamp(1.45rem,5.5vw,2.5rem)]";
 
-  const beskrivelseKlasser = medFoto
-    ? "mb-3 max-w-[98%] font-card text-[0.66rem] font-medium leading-snug text-[#f8f1ea]/95 sm:mb-3 sm:text-[0.72rem] md:mb-4 md:text-[0.76rem] [text-shadow:0_1px_6px_rgba(0,0,0,0.55)]"
-    : "mb-3 max-w-[98%] font-card text-[0.66rem] font-medium leading-snug text-[#f0e7dc] sm:mb-3 sm:text-[0.72rem] md:mb-4 md:text-[0.76rem]";
+  const beskrivelseKlasser =
+    "mb-3 max-w-[98%] font-card text-[0.66rem] font-medium leading-snug text-[#faf6f0] [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] sm:mb-3 sm:text-[0.72rem] md:mb-4 md:text-[0.76rem]";
 
-  const tagsTekstKlasser = medFoto
-    ? "flex items-center gap-1.5 font-card text-[0.48rem] font-semibold uppercase tracking-[0.08em] text-[#eae2d8]/95 sm:text-[0.54rem] [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]"
-    : "flex items-center gap-1.5 font-card text-[0.48rem] font-semibold uppercase tracking-[0.08em] text-[#d5cbbf] sm:text-[0.54rem]";
+  const tagsTekstKlasser =
+    "flex items-center gap-1.5 font-card text-[0.48rem] font-semibold uppercase tracking-[0.08em] text-[#ebe4dc] [text-shadow:0_1px_4px_rgba(0,0,0,0.5)] sm:text-[0.54rem]";
 
   return (
-    <div className="relative flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden bg-[#241a13] text-left">
-      {medFoto ? (
-        <>
-          {/* Nedtonet foto + varmt slør — skarp bildekvalitet, ikke vaskeblur. */}
-          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <Image
-              src={coverSrc!}
-              alt=""
-              fill
-              className="object-cover object-center brightness-[0.93] saturate-[0.88] contrast-[0.98]"
-              sizes="(max-width: 640px) 224px, 240px"
-              unoptimized
-            />
-          </div>
-          <div
-            className="pointer-events-none absolute inset-0 z-[1] bg-[#453a32]/34"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_right,rgba(22,18,15,0.72)_0%,rgba(22,18,15,0.18)_24%,transparent_46%)]"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#15110e]/88 via-[#1f1815]/38 via-[52%] to-[#6e5c4f]/12"
-            aria-hidden
-          />
-        </>
-      ) : (
-        <>
-          <div
-            className="pointer-events-none absolute inset-0 opacity-[0.04]"
-            style={{ backgroundImage: GRAIN_SVG }}
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(circle at top left, rgba(120,78,40,0.10), transparent 30%), radial-gradient(circle at bottom right, rgba(120,78,40,0.08), transparent 25%)",
-            }}
-            aria-hidden
-          />
-        </>
-      )}
+    <div className="relative flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden bg-[#1a1410] text-left">
+      {/* Ett delt stemningsbilde — lett nedtonert (tekst lesbar først) */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <Image
+          src={IMG.favorittKortStemning}
+          alt=""
+          fill
+          className="object-cover object-[center_52%] opacity-[0.52] saturate-[0.92] brightness-[0.68] contrast-[1.04]"
+          sizes="(max-width: 640px) 230px, 250px"
+          unoptimized
+        />
+      </div>
+      <div
+        className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(165deg,rgba(26,18,14,0.58)_0%,rgba(26,18,14,0.38)_42%,rgba(36,26,18,0.34)_100%)]"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-0 z-[1] opacity-95"
+        style={{
+          background:
+            "radial-gradient(ellipse 130% 85% at 12% 88%, rgba(120,72,38,0.28), transparent 52%), radial-gradient(ellipse 90% 55% at 88% 8%, rgba(181,137,82,0.11), transparent 48%), radial-gradient(circle at top left, rgba(120,78,40,0.09), transparent 32%), radial-gradient(circle at bottom right, rgba(90,56,34,0.08), transparent 28%)",
+        }}
+        aria-hidden
+      />
+
+      <div
+        className="pointer-events-none absolute inset-0 z-[2] opacity-[0.045]"
+        style={{ backgroundImage: GRAIN_SVG }}
+        aria-hidden
+      />
 
       <div className={contentShellKlasser}>
         <div className="mb-1.5 flex items-center gap-1.5 sm:mb-2 sm:gap-2">
@@ -109,9 +85,9 @@ export function FavorittMenyKort({
           </span>
           <div className="h-px min-w-0 flex-1 bg-[rgba(210,169,107,0.42)]" />
           {accent === "flame" ? (
-            <Flame className="size-3 shrink-0 text-[#c63527] drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)] sm:size-3.5" strokeWidth={2.5} aria-hidden />
+            <Flame className="size-3 shrink-0 text-[#c63527] sm:size-3.5" strokeWidth={2.5} aria-hidden />
           ) : (
-            <Pizza className="size-3 shrink-0 text-[#c9a227] drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)] sm:size-3.5" strokeWidth={2.25} aria-hidden />
+            <Pizza className="size-3 shrink-0 text-[#c9a227] sm:size-3.5" strokeWidth={2.25} aria-hidden />
           )}
         </div>
 
@@ -148,7 +124,7 @@ export function FavorittMenyKort({
           <div className="flex shrink-0 items-end gap-2 sm:gap-3">
             <div className="min-h-7 w-px shrink-0 self-stretch bg-[rgba(181,137,82,0.45)] sm:min-h-9" />
             {priceLines != null && priceLines.length > 0 ? (
-              <div className="flex flex-col items-end gap-1 drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)]">
+              <div className="flex flex-col items-end gap-1">
                 {priceLines.map((pl) => (
                   <div key={pl.label} className="text-right">
                     <span className="font-card block text-[0.38rem] font-bold uppercase tracking-[0.14em] text-[#d2a96b]">
@@ -164,7 +140,7 @@ export function FavorittMenyKort({
                 ))}
               </div>
             ) : price != null ? (
-              <p className="font-display text-[clamp(1.2rem,5vw,2.1rem)] font-bold leading-[0.9] tracking-[0.01em] text-[#d2a96b] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+              <p className="font-display text-[clamp(1.2rem,5vw,2.1rem)] font-bold leading-[0.9] tracking-[0.01em] text-[#d2a96b]">
                 {price}
                 <span className="ml-0.5 align-top text-[0.65rem] font-bold text-[#d2a96b] sm:text-xs">,-</span>
               </p>
@@ -189,7 +165,6 @@ export const FAVORITT_TOUCH: FavorittMenyKortProps = {
   tags: [
     { kind: "alert", text: "Egg, melk, selleri — spor gluten" },
   ],
-  coverSrc: "/images/steak.png",
 };
 
 const meatloverPizza = pizza.find((p) => p.name === "Meatlover")!;
@@ -209,7 +184,6 @@ export const FAVORITT_MEATLOVER: FavorittMenyKortProps = {
     { kind: "leaf", text: "Kan tilpasses vegetar" },
     { kind: "alert", text: "Gluten, melk" },
   ],
-  coverSrc: "/images/piz1.png",
 };
 
 const biffsnadder = snadderItems.find((s) => s.name === "Biffsnadder")!;
@@ -223,7 +197,6 @@ export const FAVORITT_BIFFSNADDER: FavorittMenyKortProps = {
   price: String(biffsnadder.prices[0]),
   accent: "flame",
   tags: [{ kind: "alert", text: "Egg, selleri" }],
-  coverSrc: "/images/snadder.png",
 };
 
 const allInBeef = burgereSalaterRight.find((b) => b.name === "All in beef")!;
@@ -236,7 +209,6 @@ export const FAVORITT_ALL_IN_BEEF: FavorittMenyKortProps = {
   price: String(allInBeef.prices[0]),
   accent: "flame",
   tags: [{ kind: "alert", text: "Egg, gluten, melk, sennep, soya" }],
-  coverSrc: "/images/beefs.png",
 };
 
 const juicyLucy = burgereSalaterRight.find((b) => b.name === "Juicy lucy")!;
@@ -250,7 +222,6 @@ export const FAVORITT_JUICY_LUCY: FavorittMenyKortProps = {
   price: String(juicyLucy.prices[0]),
   accent: "flame",
   tags: [{ kind: "alert", text: "Egg, gluten, melk, sennep, soya" }],
-  coverSrc: "/images/cd1.png",
 };
 
 const bjerkvikSpesialPizza = pizza.find((p) => p.name === "Bjerkvik spesial")!;
@@ -269,7 +240,6 @@ export const FAVORITT_BJERKVIK_SPESIAL: FavorittMenyKortProps = {
     { kind: "leaf", text: "Kan tilpasses vegetar" },
     { kind: "alert", text: "Gluten, melk" },
   ],
-  coverSrc: "/images/piz2.png",
 };
 
 const meksisnadder = snadderItems.find((s) => s.name === "Meksisnadder")!;
@@ -288,5 +258,4 @@ export const FAVORITT_MEKSISNADDER: FavorittMenyKortProps = {
       text: "Egg, selleri og melk. Kan ha spor av hvetemel.",
     },
   ],
-  coverSrc: "/images/biffm.png",
 };
