@@ -24,8 +24,8 @@ export function LvMenuCoverImage({
       fill
       sizes={sizes}
       priority={priority}
+      quality={85}
       className={`z-0 ${className}`}
-      unoptimized
     />
   );
 }

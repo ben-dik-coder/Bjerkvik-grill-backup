@@ -56,7 +56,7 @@ export function FavorittMenyKort({
           fill
           className="object-cover object-[center_52%] opacity-[0.52] saturate-[0.92] brightness-[0.68] contrast-[1.04]"
           sizes="(max-width: 640px) 230px, 250px"
-          unoptimized
+          quality={82}
         />
       </div>
       <div

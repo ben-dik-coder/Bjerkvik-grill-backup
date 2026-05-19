@@ -47,7 +47,7 @@ const NAV_LINKS = [
   { href: "#hjem", label: "Hjem", Icon: Home },
   { href: "/meny", label: "Meny", Icon: BookOpen },
   { href: "#om", label: "Om oss", Icon: Users },
-  { href: "#kontakt", label: "Kontakt", Icon: PhoneCall },
+  { href: "/kontakt", label: "Kontakt oss", Icon: PhoneCall },
 ] as const;
 
 type LvMenuItem = (typeof LV_MENU)[number];
@@ -477,43 +477,43 @@ export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean 
       {/* Hero — fullskjerm bak topplinje; bilde `IMG.hero1` (lop1.png); lg som før */}
       <div className="border-y border-[#b58952]/35">
         <div
-          className={`relative flex flex-col overflow-x-clip overflow-y-visible bg-[#453a32] ${
+          className={`relative flex flex-col overflow-x-clip bg-[#453a32] ${
             synkMenyBakgrunn
               ? "max-lg:min-h-[100svh] lg:min-h-[min(600px,62svh)]"
               : "max-lg:min-h-[100svh] lg:min-h-[min(520px,55svh)]"
           }`}
         >
-          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#453a32]">
-            <Image
-              src={IMG.hero1}
-              alt=""
-              fill
-              className="object-cover object-[center_74%] lg:object-[center_62%]"
+          <div
+            className="pointer-events-none z-0 max-lg:sticky max-lg:top-0 max-lg:mb-[calc(-100svh)] max-lg:h-[100svh] max-lg:w-full max-lg:shrink-0 max-lg:overflow-hidden lg:absolute lg:inset-0 lg:mb-0"
+            aria-hidden
+          >
+            <div className="absolute inset-0 overflow-hidden bg-[#453a32]">
+              <Image
+                src={IMG.hero1}
+                alt=""
+                fill
+                className="object-cover object-[center_74%] lg:object-[center_62%]"
               sizes="100vw"
               priority
-              unoptimized
+              quality={88}
             />
-          </div>
-          <div
-            className={`pointer-events-none absolute inset-0 z-[1] ${
-              synkMenyBakgrunn ? "bg-[#453a32]/20" : "bg-[#453a32]/89"
-            }`}
-            aria-hidden
-          />
-          <div
-            className={`pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b ${
-              synkMenyBakgrunn
-                ? "from-black/10 via-transparent to-black/18"
-                : "from-black/40 via-black/12 to-black/50"
-            }`}
-            aria-hidden
-          />
-          {synkMenyBakgrunn ? (
+            </div>
             <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-[55%] bg-gradient-to-t from-black/82 via-black/48 to-transparent"
-              aria-hidden
+              className={`absolute inset-0 z-[1] ${
+                synkMenyBakgrunn ? "bg-[#453a32]/20" : "bg-[#453a32]/89"
+              }`}
             />
-          ) : null}
+            <div
+              className={`absolute inset-0 z-[2] bg-gradient-to-b ${
+                synkMenyBakgrunn
+                  ? "from-black/10 via-transparent to-black/18"
+                  : "from-black/40 via-black/12 to-black/50"
+              }`}
+            />
+            {synkMenyBakgrunn ? (
+              <div className="absolute inset-x-0 bottom-0 z-[3] h-[55%] bg-gradient-to-t from-black/82 via-black/48 to-transparent" />
+            ) : null}
+          </div>
           <div
             className={`relative z-10 flex w-full flex-col max-lg:min-h-[100svh] ${
               synkMenyBakgrunn ? "lg:min-h-[min(600px,62svh)]" : "lg:min-h-[min(520px,55svh)]"

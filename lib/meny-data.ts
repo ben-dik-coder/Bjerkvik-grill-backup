@@ -20,31 +20,31 @@ export type PizzaItem = {
 };
 
 export const pizza: PizzaItem[] = [
-  { num: 1, name: "Margherita", toppings: "Tomatsaus og ost.", medium: 170, stor: 229 },
-  { num: 2, name: "Vezuvio", toppings: "Tomatsaus ost og skinke.", medium: 180, stor: 239 },
+  { num: 1, name: "Margherita", toppings: "Tomatsaus og ost.", medium: 170, stor: 259 },
+  { num: 2, name: "Vezuvio", toppings: "Tomatsaus ost og skinke.", medium: 180, stor: 259 },
   {
     num: 3,
     name: "Caprichosa",
     toppings: "Tomatsaus, ost, skinke og champignon.",
     medium: 180,
-    stor: 239,
+    stor: 259,
   },
-  { num: 4, name: "Hawaii", toppings: "Tomatsaus, ost, skinke og ananas.", medium: 180, stor: 239 },
-  { num: 5, name: "Vernerplikten", toppings: "Tomatsaus, ost og pepperoni.", medium: 190, stor: 249 },
-  { num: 6, name: "Rekrutten", toppings: "Tomatsaus, ost og kjøttdeig.", medium: 190, stor: 249 },
+  { num: 4, name: "Hawaii", toppings: "Tomatsaus, ost, skinke og ananas.", medium: 180, stor: 259 },
+  { num: 5, name: "Vernerplikten", toppings: "Tomatsaus, ost og pepperoni.", medium: 190, stor: 269 },
+  { num: 6, name: "Rekrutten", toppings: "Tomatsaus, ost og kjøttdeig.", medium: 190, stor: 269 },
   {
     num: 7,
     name: "Bjerkvik spesial",
     toppings: "Tomatsaus, ost, kylling, kjøttdeig, løk, paprika, bacon og svartpepper.",
     medium: 219,
-    stor: 289,
+    stor: 309,
   },
   {
     num: 8,
     name: "Meatlover",
     toppings: "Tomatsaus, ost, skinke, pepperoni, kjøttdeig, biff og bacon.",
     medium: 219,
-    stor: 289,
+    stor: 309,
   },
   {
     num: 9,
@@ -53,7 +53,7 @@ export const pizza: PizzaItem[] = [
     toppings:
       "Tomatsaus, ost, kjøttdeig, mais, jalapeños, tacosaus og salat.",
     medium: 219,
-    stor: 269,
+    stor: 299,
   },
   {
     num: 10,
@@ -62,7 +62,7 @@ export const pizza: PizzaItem[] = [
     toppings:
       "Tomatsaus, ost, kebabkjøtt, løk, jalapeños, hjemmelaget hvitløksdressing og salat.",
     medium: 219,
-    stor: 289,
+    stor: 309,
   },
   {
     num: 11,
@@ -71,14 +71,14 @@ export const pizza: PizzaItem[] = [
     toppings:
       "Tomatsaus, ost, biff, bacon, løk, jalapeños, tacosaus og pepermix.",
     medium: 219,
-    stor: 289,
+    stor: 309,
   },
   {
     num: 12,
     name: "133 Luftving",
     toppings: "Tomatsaus, ost, kylling, ananas, løk og karri.",
     medium: 219,
-    stor: 279,
+    stor: 299,
   },
   {
     num: 13,
@@ -87,35 +87,35 @@ export const pizza: PizzaItem[] = [
     toppings:
       "Tomatsaus, ost, biff, kylling, paprika, champignon, løk og jalapeños.",
     medium: 219,
-    stor: 279,
+    stor: 299,
   },
   {
     num: 14,
     name: "Din fantasi",
     toppings: "Tomatsaus og ost, pluss opptil 5 av dine favoritter.",
     medium: 219,
-    stor: 289,
+    stor: 309,
   },
   {
     num: 15,
     name: "Vegetar",
     toppings: "Tomatsaus, ost, champinjon, løk, mais, paprika og tomat.",
     medium: 219,
-    stor: 259,
+    stor: 279,
   },
   {
     num: 16,
     name: "Calzone (innbakt)",
     toppings: "Tomatsaus, ost og skinke.",
     medium: 210,
-    stor: 269,
+    stor: 299,
   },
   {
     num: 17,
     name: "Ciao ciao (halvt innbakt)",
     toppings: "Tomatsaus, ost, biff, løk, svartpepper og hjemmelaget bearnaise.",
     medium: 219,
-    stor: 289,
+    stor: 309,
   },
 ];
 
@@ -123,12 +123,12 @@ export const kebabItems: MenyAllergenItem[] = [
   {
     name: "Kebab tallerken",
     desc: "Kebabkjøtt, pitabrød, salat og hjemmelaget hvitløksaus. Serveres med pommes frites.",
-    prices: [235],
+    prices: [245],
   },
   {
     name: "Kylling tallerken",
     desc: "Kyllingkjøtt, pitabrød, salat og hjemmelaget hvitløksaus. Serveres med pommes frites.",
-    prices: [235],
+    prices: [245],
   },
   {
     name: "Kebabmix tallerken",
@@ -138,12 +138,12 @@ export const kebabItems: MenyAllergenItem[] = [
   {
     name: "Durumkebab (kebabrull)",
     desc: "Kebabkjøtt, salat og hjemmelaget hvitløksaus.",
-    prices: [225],
+    prices: [235],
   },
   {
     name: "Kyllingdurum (kyllingrull)",
     desc: "Kyllingkjøtt, salat og hjemmelaget hvitløksaus.",
-    prices: [225],
+    prices: [235],
   },
 ];
 
@@ -160,38 +160,38 @@ export const kjottSnadderPastaLeft: MenyAllergenItem[] = [
     name: "Biff indrefilet 200 gr med bearnaisesaus",
     desc: "Serveres med stekt grønnsaker, bearnaisesaus og valgfrie poteter.",
     allergens: "EGG, MELK OG SELLERI",
-    prices: [335],
+    prices: [355],
   },
   {
     name: "Biff indrefilet 200 gr med peppersaus",
     desc: "Serveres med stekt grønnsaker, peppersaus og valgfrie poteter.",
     allergens: "EGG, MELK OG SELLERI",
-    prices: [335],
+    prices: [355],
   },
   {
     name: "Touch 200 gr",
     desc: "Serveres med stekt grønnsaker, bacon, sjampinjong i creme rødvinsaus og valgfrie poteter.",
     allergens: "EGG, MELK OG SELLERI. Kan inneholde spor av gluten.",
-    prices: [355],
+    prices: [385],
   },
   {
     name: "Mexikansk biff 200 gr",
     spicy: true,
     desc: "Serveres med grønnsaksblanding (paprika, jalapeños, løk og sjampinjong) i salsasaus og valgfrie poteter.",
     allergens: "SELLERI OG SOYA",
-    prices: [355],
+    prices: [385],
   },
   {
     name: "Gorgonzola indrefilet 200 gr",
     desc: "Serveres med stekte grønnsaker, gorgonzolasaus og valgfrie poteter.",
     allergens: "MELK, SOYA OG SELLERI",
-    prices: [355],
+    prices: [385],
   },
   {
     name: "Biff med soppsaus 200 gr",
     desc: "Serveres med stekt grønnsaker, soppsaus og valgfrie poteter.",
     allergens: "EGG, MELK OG SELLERI",
-    prices: [355],
+    prices: [385],
   },
 ];
 
@@ -207,13 +207,13 @@ export const snadderItems: MenyAllergenItem[] = [
     name: "Biffsnadder",
     desc: "Biff indrefilet i terninger, paprika, løk, sopp — serveres med salat, pommes frites og hjemmelagd bearnaisesaus.",
     allergens: "EGG OG SELLERI",
-    prices: [259],
+    prices: [285],
   },
   {
     name: "Hvitløksnadder",
     desc: "Biff indrefilet i terninger, paprika, løk, sopp — serveres med salat, pommes frites og hjemmelaget hvitløksaus.",
     allergens: "EGG, SELLERI OG MELK",
-    prices: [259],
+    prices: [285],
   },
   {
     name: "Meksisnadder",
@@ -221,13 +221,13 @@ export const snadderItems: MenyAllergenItem[] = [
     desc: "Biff indrefilet i terninger, paprika, løk, sopp, jalapeños — serveres med salat, pommes frites og hjemmelaget peppersaus.",
     allergens:
       "EGG, SELLERI OG MELK. Kan inneholde spor av hvetemel.",
-    prices: [259],
+    prices: [285],
   },
   {
     name: "Kyllingsnadder",
     desc: "Kyllingfilet i terninger, paprika, løk, sopp — serveres med salat, pommes frites og hjemmelagd bearnaisesaus.",
     allergens: "EGG OG SELLERI",
-    prices: [259],
+    prices: [285],
   },
 ];
 
@@ -236,19 +236,19 @@ export const pastaItems: MenyAllergenItem[] = [
     name: "Spaghetti bolognese",
     desc: "Spaghetti med kjøttsaus og parmesan. Serveres med brød og smør.",
     allergens: "HVETEGLUTEN, SOYA, EGG OG MELK",
-    prices: [210],
+    prices: [230],
   },
   {
     name: "Spaghetti carbonara",
     desc: "Spaghetti med fløtesaus, eggeplomme, bacon og parmesan. Serveres med brød og smør.",
     allergens: "HVETEGLUTEN, SOYA, EGG OG MELK",
-    prices: [210],
+    prices: [230],
   },
   {
     name: "Vegetarspaghetti",
     desc: "Spaghetti med fløtesaus, eggeplomme og parmesan og pesto. Serveres med brød og smør.",
     allergens: "HVETEGLUTEN, SOYA, EGG OG MELK",
-    prices: [199],
+    prices: [219],
   },
 ];
 
@@ -257,33 +257,33 @@ export const burgereSalaterRight: MenyAllergenItem[] = [
     name: "All in beef",
     desc: "170 g beefburger med kebabkjøtt, ost, bacon, BBQ-saus, løk, tomat, salat og rømmedressing. Pommes frites, løkringer og BBQ-dip.",
     allergens: "EGG, HVETEGLUTEN, MELK, SENNEP OG SOYA",
-    prices: [235],
+    prices: [245],
   },
   {
     name: "Juicy lucy",
     desc: "170 g beefburger med BBQ-saus, ost og bacon, sylteagurk, mais, tomat, løk, salat og coleslaw. Pommes frites, løkringer og BBQ-dip.",
     allergens: "EGG, HVETEGLUTEN, MELK, SENNEP OG SOYA",
-    prices: [235],
+    prices: [245],
   },
   {
     name: "Tacoburger",
     spicy: true,
     desc: "170 g beefburger med tacokjøttdeig og tacosaus, løk, tomat, mais, jalapeño, salat og rømmedressing. Pommes frites, chili cheese nuggets og tacodip.",
     allergens: "EGG, HVETEGLUTEN, MELK, SENNEP OG SOYA",
-    prices: [235],
+    prices: [245],
   },
   {
     name: "All in chicken",
     desc: "Kyllingfilet med kyllingstrimler, bacon, ost, BBQ-saus, løk, tomat, salat og rømmedressing. Pommes frites, løkringer og BBQ-dip.",
     allergens: "EGG, HVETEGLUTEN, MELK, SENNEP OG SOYA",
-    prices: [235],
+    prices: [245],
   },
   {
     name: "Bacon cheese",
     subtitle: "160 g / 200 g / 320 g",
     desc: "Amerikansk burger med salat, løk, tomat og hamburgerdressing. Serveres med pommes frites.",
     allergens: "EGG, HVETEGLUTEN, MELK, SENNEP OG SOYA",
-    prices: [215, 229, 310],
+    prices: [225, 239, 330],
   },
   {
     name: "Cheese",
@@ -296,7 +296,7 @@ export const burgereSalaterRight: MenyAllergenItem[] = [
     name: "Vegetarburger",
     desc: "Med rødløk, tomat, rømmedressing og salat. Pommes frites og beger med rømmedressing.",
     allergens: "EGG, HVETEGLUTEN, MELK, SENNEP OG SOYA",
-    prices: [219],
+    prices: [239],
   },
 ];
 
@@ -339,57 +339,57 @@ export const smaretterEtc: MenyAllergenItem[] = [
     name: "Nuggetstallerken",
     desc: "8 stk kyllingnuggets, salat og hjemmelaget bearnaisesaus. Pommes frites.",
     allergens: "EGG, MELK, SELLERI OG SOYA",
-    prices: [199],
+    prices: [219],
   },
   {
     name: "Halv kylling",
     desc: "Salat og hjemmelaget bearnaisesaus. Pommes frites.",
     allergens: "EGG, MELK, SELLERI OG SOYA",
-    prices: [229],
+    prices: [239],
   },
   {
     name: "Snack kurv",
     desc: "3 løkringer, 3 kyllingvinger, 3 chillicheese, 3 mozzarella sticks og pommes frites. BBQ og hvitløksdip.",
     allergens: "EGG, HVETEGLUTEN, MELK, SELLERI OG SOYA",
-    prices: [199],
+    prices: [219],
   },
   {
     name: "Ostesnitzel",
     desc: "Salat og hjemmelaget bearnaisesaus. Pommes frites.",
     allergens: "EGG, MELK, HVETEGLUTEN, SELLERI OG SOYA",
-    prices: [199],
+    prices: [219],
   },
   {
     name: "Fish and chips",
     desc: "Salat og hjemmelaget bearnaisesaus. Pommes frites.",
     allergens: "FISK, EGG, MELK, HVETEGLUTEN, SELLERI OG SOYA",
-    prices: [199],
+    prices: [219],
   },
   {
     name: "Hot wings",
     desc: "8 stk kyllingvinger, salat og dressing. Pommes frites.",
     allergens: "MELK, SELLERI OG SOYA",
-    prices: [199],
+    prices: [219],
   },
   {
     name: "Løkeringer, 5 stk.",
     allergens: "MELK OG HVETEGLUTEN",
-    prices: [60],
+    prices: [70],
   },
   {
     name: "Kyllingvinger, 5 stk.",
     allergens: "HVETEGLUTEN",
-    prices: [60],
+    prices: [70],
   },
   {
     name: "Chili cheese, 5 stk.",
     allergens: "HVETEGLUTEN",
-    prices: [60],
+    prices: [70],
   },
   {
     name: "Mozzarella sticks, 5 stk.",
     allergens: "MELK OG HVETEGLUTEN",
-    prices: [60],
+    prices: [70],
   },
   {
     name: "Søtpotet",
@@ -397,7 +397,7 @@ export const smaretterEtc: MenyAllergenItem[] = [
   },
   {
     name: "Chips",
-    prices: [60],
+    prices: [70],
   },
 ];
 

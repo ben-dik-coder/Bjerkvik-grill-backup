@@ -4,7 +4,7 @@ export const LV_MENU = [
     key: "burger",
     label: "Burgere",
     sub: "Saftige burgere med ekte grillkjøtt",
-    img: "/images/burgerbbb.png",
+    img: "/images/bu.png",
     /** Anker på `/meny` (PremiumMenyPage) */
     menyHref: "/meny#hovedretter",
     heroEyebrow: "Burgermeny",

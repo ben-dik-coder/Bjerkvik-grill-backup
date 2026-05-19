@@ -226,7 +226,7 @@ function PlakatPizzaEkstraInfo() {
       <ul className="list-inside list-disc space-y-1.5 marker:text-[#8a827a]">
         <li>
           Glutenfri bunn (medium):{" "}
-          <span className={`font-semibold tabular-nums ${FAVORITT_PRIS}`}>219 kr</span>
+          <span className={`font-semibold tabular-nums ${FAVORITT_PRIS}`}>249 kr</span>
         </li>
         <li>
           Hvit saus: <span className={`font-semibold tabular-nums ${FAVORITT_PRIS}`}>25 kr</span>

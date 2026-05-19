@@ -19,7 +19,7 @@ export function AboutSection() {
             fill
             className="object-cover object-center md:object-contain"
             sizes="(max-width: 768px) 100vw, 40vw"
-            unoptimized
+            quality={85}
           />
         </div>
         <div className="mt-3 flex flex-1 flex-col justify-center md:mt-0">

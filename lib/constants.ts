@@ -16,6 +16,9 @@ export const SITE = {
   /** Facebook-side — oppdater URL om den avviker */
   facebook: "https://www.facebook.com/profile.php?id=100090885527033",
   facebookLabel: "BJERKVIK GRILL",
+  /** Messenger — samme Facebook-side */
+  messenger: "https://m.me/100090885527033",
+  messengerLabel: "Send melding på Messenger",
   rating: "4,6",
   reviewCount: 266,
   tagline:

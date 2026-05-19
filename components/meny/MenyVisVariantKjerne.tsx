@@ -162,7 +162,7 @@ function PizzaEkstraInfo({ t }: { t: MenyVisTema }) {
       <p className={t.infoBoxLead}>Alle pizza kan lages med</p>
       <ul className={t.infoBoxBullet}>
         <li>
-          Glutenfri bunn (medium): <span className={t.infoBoxStrong}>219 kr</span>
+          Glutenfri bunn (medium): <span className={t.infoBoxStrong}>249 kr</span>
         </li>
         <li>
           Hvit saus: <span className={t.infoBoxStrong}>25 kr</span>

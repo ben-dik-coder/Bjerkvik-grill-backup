@@ -329,7 +329,7 @@ function PizzaSection({ pizzas }: { pizzas: PizzaItem[] }) {
         <ul className="list-inside list-disc space-y-1 marker:text-[#6b3410]">
           <li>
             Glutenfri bunn (medium):{" "}
-            <span className="font-bold tabular-nums text-[#d2a96b]">219 kr</span>
+            <span className="font-bold tabular-nums text-[#d2a96b]">249 kr</span>
           </li>
           <li>
             Hvit saus:{" "}
