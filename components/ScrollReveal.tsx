@@ -36,10 +36,12 @@ type ScrollRevealProps = Omit<
 export function ScrollReveal({
   children,
   className,
-  y: _y,
-  delay: _delay,
+  y,
+  delay,
   ...rest
 }: ScrollRevealProps) {
+  void y;
+  void delay;
   return (
     <div className={className} {...rest}>
       {children}

@@ -12,8 +12,48 @@ import {
 
 const shots = FACEBOOK_FEED_IMAGES;
 
+/** Antall Facebook-bilder på én rad på PC før «Vis alle». */
+const DESKTOP_PREVIEW_COUNT = 4;
+
+function FacebookImageTile({
+  src,
+  onOpen,
+  className = "",
+}: {
+  src: string;
+  onOpen: () => void;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`relative aspect-square shrink-0 md:aspect-[4/5] md:w-auto ${className}`}
+    >
+      <button
+        type="button"
+        onClick={onOpen}
+        className="group relative block h-full w-full overflow-hidden rounded-2xl ring-1 ring-white/10 outline-none transition focus-visible:ring-2 focus-visible:ring-accent active:brightness-110"
+        aria-label="Åpne bilde i fullskjerm"
+      >
+        <Image
+          src={src}
+          alt=""
+          fill
+          className="object-cover object-center transition group-hover:scale-[1.03]"
+          sizes="(max-width: 768px) 26vw, 20vw"
+          quality={82}
+        />
+        <span
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent transition group-hover:from-black/25"
+          aria-hidden
+        />
+      </button>
+    </div>
+  );
+}
+
 export function FacebookFeed() {
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+  const [showAllOnDesktop, setShowAllOnDesktop] = useState(false);
 
   useEffect(() => {
     if (lightboxSrc == null) return;
@@ -39,35 +79,45 @@ export function FacebookFeed() {
           Finn oss på Facebook
         </h2>
       </ScrollReveal>
-      <ScrollReveal className="-mx-4 mt-3 md:mx-0" delay={0.03}>
-        <div className="no-scrollbar flex touch-pan-x gap-3 overflow-x-auto overscroll-x-contain px-4 pb-1 md:mx-0 md:grid md:grid-cols-4 md:gap-3 md:overflow-visible md:overscroll-x-auto md:px-0">
-        {shots.map((src) => (
-          <div
-            key={src}
-            className="relative aspect-square w-[26vw] shrink-0 md:aspect-[4/5] md:w-auto"
-          >
-            <button
-              type="button"
-              onClick={() => setLightboxSrc(src)}
-              className="group relative block h-full w-full overflow-hidden rounded-2xl ring-1 ring-white/10 outline-none transition focus-visible:ring-2 focus-visible:ring-accent active:brightness-110"
-              aria-label="Åpne bilde i fullskjerm"
-            >
-              <Image
-                src={src}
-                alt=""
-                fill
-                className="object-cover object-center transition group-hover:scale-[1.03]"
-                sizes="(max-width: 768px) 26vw, 25vw"
-                quality={82}
-              />
-              <span
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent transition group-hover:from-black/25"
-                aria-hidden
-              />
-            </button>
-          </div>
-        ))}
+      {/* Mobil — uendret horisontal scroll */}
+      <ScrollReveal className="-mx-4 mt-3 md:hidden" delay={0.03}>
+        <div className="no-scrollbar flex touch-pan-x gap-3 overflow-x-auto overscroll-x-contain px-4 pb-1">
+          {shots.map((src) => (
+            <FacebookImageTile
+              key={src}
+              src={src}
+              onOpen={() => setLightboxSrc(src)}
+              className="w-[26vw]"
+            />
+          ))}
         </div>
+      </ScrollReveal>
+
+      {/* PC — én rad (4 bilder), «Vis alle» for resten */}
+      <ScrollReveal className="mt-3 hidden md:block" delay={0.03}>
+        <div className="grid grid-cols-4 gap-3">
+          {(showAllOnDesktop ? shots : shots.slice(0, DESKTOP_PREVIEW_COUNT)).map(
+            (src) => (
+              <FacebookImageTile
+                key={src}
+                src={src}
+                onOpen={() => setLightboxSrc(src)}
+              />
+            )
+          )}
+        </div>
+        {shots.length > DESKTOP_PREVIEW_COUNT ? (
+          <button
+            type="button"
+            onClick={() => setShowAllOnDesktop((open) => !open)}
+            aria-expanded={showAllOnDesktop}
+            className="mt-4 flex w-full min-h-[48px] items-center justify-center rounded-2xl border border-white/20 bg-black/25 px-4 text-sm font-bold uppercase tracking-[0.14em] text-[#e8cf9a] transition hover:border-accent/45 hover:bg-black/40 active:scale-[0.99]"
+          >
+            {showAllOnDesktop
+              ? "Vis færre bilder"
+              : `Vis alle (${shots.length} bilder)`}
+          </button>
+        ) : null}
       </ScrollReveal>
 
       <AnimatePresence>

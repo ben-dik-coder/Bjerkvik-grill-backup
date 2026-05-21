@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { REVIEWS, SITE } from "@/lib/constants";
 import { useUiVariant } from "@/components/UiVariantProvider";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -231,17 +231,53 @@ export function Reviews() {
         </div>
       </ScrollReveal>
 
-      {/* PC / tablet */}
-      <div className="mt-3 hidden gap-3 md:mx-auto md:grid md:max-w-4xl md:grid-cols-2">
-        {REVIEWS.map((review, idx) => (
-          <article
-            key={review.id}
-            className="rounded-3xl bg-raised p-4 shadow-card ring-1 ring-white/[0.06]"
-          >
-            <ReviewCardContent {...review} />
-          </article>
-        ))}
-      </div>
+      {/* PC — én anmeldelse om gangen */}
+      <ScrollReveal
+        className="mt-3 hidden md:block"
+        delay={0.03}
+        aria-live="polite"
+      >
+        <article
+          key={r.id}
+          className="mx-auto max-w-2xl overflow-hidden rounded-3xl bg-raised p-5 shadow-card ring-1 ring-white/[0.06] lg:p-6"
+        >
+          <ReviewCardContent {...r} />
+          <div className="mt-5 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() =>
+                setActive((prev) => (prev - 1 + REVIEWS.length) % REVIEWS.length)
+              }
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-black/30 text-white transition hover:border-accent/45 hover:bg-accent/10"
+              aria-label="Forrige anmeldelse"
+            >
+              <ChevronLeft className="h-5 w-5" strokeWidth={2.25} />
+            </button>
+            <div className="flex flex-wrap justify-center gap-2">
+              {REVIEWS.map((review, i) => (
+                <button
+                  key={review.id}
+                  type="button"
+                  onClick={() => setActive(i)}
+                  className={`h-2 w-2 rounded-full transition ${
+                    i === active ? "bg-accent" : "bg-white/25"
+                  }`}
+                  aria-label={`Vis anmeldelse ${i + 1}`}
+                  aria-current={i === active ? "true" : undefined}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setActive((prev) => (prev + 1) % REVIEWS.length)}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-black/30 text-white transition hover:border-accent/45 hover:bg-accent/10"
+              aria-label="Neste anmeldelse"
+            >
+              <ChevronRight className="h-5 w-5" strokeWidth={2.25} />
+            </button>
+          </div>
+        </article>
+      </ScrollReveal>
 
       <ScrollReveal delay={0.04} className="mt-3">
         <a

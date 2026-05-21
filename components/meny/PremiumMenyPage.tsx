@@ -423,6 +423,12 @@ export function PremiumMenyPageContent({
               Bestill
             </a>
             <Link
+              href="/meny/en"
+              className="rounded-full border-2 border-[#83705f]/75 bg-[#e6dcd2] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#171210] transition hover:border-[#5f4a3c] hover:bg-[#ddd2c9]"
+            >
+              English
+            </Link>
+            <Link
               href="/"
               className="rounded-full border-2 border-[#83705f]/75 bg-[#e6dcd2] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#171210] transition hover:border-[#5f4a3c] hover:bg-[#ddd2c9]"
             >

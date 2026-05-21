@@ -58,6 +58,19 @@ type HurtigvalgMenyBannerItem = LvMenuItem | typeof HURTIGVALG_BIFF_BANNER;
 const HURTIGVALG_IMG_KLASSE =
   "brightness-[1.05] saturate-[1.06] md:brightness-[1.06] md:saturate-[1.07]";
 
+/** Mobil: min-høyde. Desktop: fast sideforhold — bildene «passer i boksen» bedre enn ekstrem bred stripe. */
+function hurtigvalgKortFormat(featured: boolean): string {
+  if (featured) return "min-h-[13.5rem] md:min-h-0 md:aspect-[5/2]";
+  return "min-h-[13.5rem] md:min-h-0 md:aspect-[4/3]";
+}
+
+function hurtigvalgImgObject(item: HurtigvalgMenyBannerItem, featured: boolean): string {
+  if (!featured) return "object-[52%_center] md:object-[68%_center]";
+  if (item.key === "biff") return "object-[52%_center] md:object-[56%_50%]";
+  if (item.key === "burger") return "object-[58%_center] md:object-[62%_52%]";
+  return "object-[58%_center] md:object-[60%_50%]";
+}
+
 const HURTIGVALG_CARD_KLASSE =
   "group relative isolate overflow-hidden rounded-2xl border border-[#b58952]/32 bg-[#16120f] shadow-[0_10px_36px_rgba(0,0,0,0.36),0_2px_10px_rgba(0,0,0,0.18)] ring-1 ring-inset ring-white/[0.055] transition-none hover:border-[#c9a063]/42 hover:shadow-[0_16px_44px_rgba(0,0,0,0.42)] md:transition-[box-shadow,border-color] md:duration-300 md:ease-out";
 
@@ -126,8 +139,8 @@ function HeroMobilReferanseOppsett() {
     "font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-[#e8cf9a] sm:text-[11px]";
 
   return (
-    <div className="mx-auto flex min-h-0 w-full max-w-[min(100%,26rem)] flex-col gap-[min(28vh,14rem)] px-1 py-2 max-lg:flex-none max-lg:justify-start sm:max-w-md sm:gap-[min(32vh,16rem)] md:gap-[min(34vh,18rem)] md:py-3 lg:flex-1 lg:justify-center lg:max-w-xl lg:gap-44">
-      <div className="rounded-2xl bg-[rgba(12,10,9,0.58)] px-4 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_12px_40px_rgba(0,0,0,0.35)] ring-1 ring-black/35 sm:px-5 sm:py-6">
+    <div className="mx-auto flex w-full max-w-[min(100%,26rem)] flex-col gap-6 px-1 py-2 max-lg:flex-none max-lg:justify-start sm:max-w-md sm:gap-7 md:gap-8 md:py-3 lg:min-h-0 lg:max-w-xl lg:flex-1 lg:justify-center lg:gap-12">
+      <div className="shrink-0 rounded-2xl bg-[rgba(12,10,9,0.58)] px-4 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_12px_40px_rgba(0,0,0,0.35)] ring-1 ring-black/35 sm:px-5 sm:py-6">
       <div className="flex flex-col items-center text-center">
         <p className="font-display text-[11px] font-bold uppercase tracking-[0.26em] text-[#e8cf9a] [text-shadow:0_1px_3px_rgba(0,0,0,0.65)] sm:text-xs">
           Velkommen til
@@ -179,7 +192,7 @@ function HeroMobilReferanseOppsett() {
       </div>
       </div>
 
-      <div className="flex flex-col gap-3 sm:gap-4 md:gap-5">
+      <div className="flex w-full shrink-0 flex-col gap-3 sm:gap-4">
         <div className="flex w-full flex-row items-stretch justify-center gap-2.5 sm:gap-3">
         <Link
           href="/meny"
@@ -206,9 +219,9 @@ function HeroMobilReferanseOppsett() {
         className="w-full rounded-xl border border-white/[0.14] bg-[rgba(18,16,14,0.92)] px-1 py-3 shadow-[0_14px_40px_rgba(0,0,0,0.45)] sm:px-2 sm:py-4"
         aria-label="Åpningstider, takeaway og adresse"
       >
-        <div className="grid grid-cols-3 divide-x divide-white/[0.12]">
-          <div className="flex flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
-            <Clock className="size-[18px] text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
+        <div className="grid w-full grid-cols-3 divide-x divide-white/[0.12]">
+          <div className="flex min-w-0 flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
+            <Clock className="size-[18px] shrink-0 text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
             <p className={infoStripeTitleKlasser}>
               Åpningstider
             </p>
@@ -231,8 +244,8 @@ function HeroMobilReferanseOppsett() {
             )}
           </div>
 
-          <div className="flex flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
-            <ShoppingBag className="size-[18px] text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
+          <div className="flex min-w-0 flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
+            <ShoppingBag className="size-[18px] shrink-0 text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
             <p className={infoStripeTitleKlasser}>
               Takeaway
             </p>
@@ -240,8 +253,8 @@ function HeroMobilReferanseOppsett() {
             <p className="text-[12px] font-medium leading-tight text-white/92 sm:text-[13px]">– klar når du er!</p>
           </div>
 
-          <div className="flex flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
-            <MapPin className="size-[18px] text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
+          <div className="flex min-w-0 flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
+            <MapPin className="size-[18px] shrink-0 text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
             <p className={infoStripeTitleKlasser}>
               Finn oss
             </p>
@@ -271,8 +284,8 @@ function HurtigvalgMenyKort({
   coverPriority?: boolean;
 }) {
   const featured = variant === "featured";
-  const imgObj =
-    featured && item.key === "biff" ? "object-[52%_center]" : featured ? "object-[58%_center]" : "object-[52%_center]";
+  const imgObj = hurtigvalgImgObject(item, featured);
+  const kortFormat = hurtigvalgKortFormat(featured);
 
   /** Varm mørk venstreside, myk overgang ut i bildet. */
   const overlayGrad =
@@ -284,19 +297,15 @@ function HurtigvalgMenyKort({
     <Link
       href={item.menyHref}
       aria-label={`${ariaMeny}. ${item.heroEyebrow}: ${item.heroTitle1} ${item.heroTitle2}`}
-      className={`${HURTIGVALG_CARD_KLASSE} flex w-full shrink-0 flex-col ${
-        featured
-          ? "min-h-[13.5rem] md:min-h-[16rem] lg:min-h-[17rem]"
-          : "min-h-[13.5rem] md:min-h-[15.75rem] lg:min-h-[16.75rem]"
-      }`}
+      className={`${HURTIGVALG_CARD_KLASSE} flex w-full shrink-0 flex-col ${kortFormat}`}
     >
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#16120f]">
         <LvMenuCoverImage
           img={item.img}
           sizes={
             featured
-              ? "(max-width: 768px) 100vw, min(1024px, 100vw)"
-              : "(max-width: 768px) 50vw, 400px"
+              ? "(max-width: 768px) 100vw, 896px"
+              : "(max-width: 768px) 50vw, 420px"
           }
           priority={coverPriority}
           className={`object-cover ${imgObj} ${HURTIGVALG_IMG_KLASSE}`}
@@ -484,7 +493,7 @@ export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean 
           }`}
         >
           <div
-            className="pointer-events-none z-0 max-lg:sticky max-lg:top-0 max-lg:mb-[calc(-100svh)] max-lg:h-[100svh] max-lg:w-full max-lg:shrink-0 max-lg:overflow-hidden lg:absolute lg:inset-0 lg:mb-0"
+            className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
             aria-hidden
           >
             <div className="absolute inset-0 overflow-hidden bg-[#453a32]">
@@ -543,7 +552,7 @@ export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean 
             </div>
 
             <div
-              className={`flex min-h-0 w-full flex-1 flex-col ${
+              className={`flex w-full flex-col max-lg:flex-none max-lg:justify-start lg:min-h-0 lg:flex-1 ${
                 synkMenyBakgrunn
                   ? "items-center px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2 text-center md:px-8 md:pb-7 md:pt-3 lg:px-10 lg:pb-9 lg:pt-6"
                   : "items-stretch px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-3 lg:px-12 lg:pb-14 lg:pt-6"
@@ -629,7 +638,7 @@ export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean 
         aria-label="Menykategorier — hurtigvalg"
         className={`space-y-2 px-4 pb-4 pt-4 md:space-y-2 md:px-8 md:pb-5 md:pt-4 ${synkMenyBakgrunn ? "bg-transparent" : "bg-background"}`}
       >
-        <div className="flex flex-col gap-3.5 md:gap-4">
+        <div className="flex flex-col gap-3.5 md:mx-auto md:max-w-3xl md:gap-5 lg:max-w-4xl">
           <ScrollReveal delay={0}>
             <HurtigvalgMenyKort item={LV_MENU[0]} variant="featured" coverPriority />
           </ScrollReveal>
