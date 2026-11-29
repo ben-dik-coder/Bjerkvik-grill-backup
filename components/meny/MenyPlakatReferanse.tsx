@@ -1,11 +1,13 @@
 import Link from "next/link";
 
+import type { MenyPlakatData } from "@/lib/meny-plakat-data";
+import { getMenyPlakatData } from "@/lib/meny-plakat-data";
+import type { MenyPlakatLabels } from "@/lib/meny-plakat-labels";
+import { erVegetarNavn, getMenyPlakatLabels } from "@/lib/meny-plakat-labels";
 import type { MenyAllergenItem, PizzaItem } from "@/lib/meny-data";
 import { SITE } from "@/lib/constants";
-import { menyPlakatData } from "@/lib/meny-plakat-data";
-import { menyPlakatLabels, type MenyPlakatLabels } from "@/lib/meny-plakat-labels";
 import type { MenyLocale } from "@/lib/meny-locale";
-import type { MenyPlakatData } from "@/lib/meny-plakat-data";
+import { defaultMenyLocale } from "@/lib/meny-locale";
 
 /** Samme gullpris og skillestrek som `FavorittMenyKort` — tall holdes tydelige. */
 const FAVORITT_PRIS = "text-[#d2a96b]";
@@ -20,17 +22,8 @@ const LESE_BRØDTEKST = "text-[#3d3a36]";
 const MENY_SIDE_BAKGRUNN = "bg-[#d9d4cc]";
 const MENY_KORT_BAKGRUNN = "bg-[#efebe5]";
 
-function MenyHeroTittel({ title }: { title: string }) {
-  return (
-    <span className="font-display text-[clamp(2.75rem,14vw,5.5rem)] font-semibold uppercase leading-[0.95] tracking-[0.03em] text-[#1a1816]">
-      {title}
-    </span>
-  );
-}
-
-function vegetarIkon(name: string) {
-  return /vegetar|vegetarian|kjøttfri|plantebaser|plantebasert|plant-based/i.test(name);
-}
+const KNAPP_KLASSE =
+  "inline-flex min-h-11 min-w-[5.5rem] items-center justify-center rounded-lg border-2 border-[#4d4038] bg-[#e8e2da] px-4 py-2.5 font-card text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#1a1816] shadow-sm transition hover:border-[#3d322c] hover:bg-[#efebe5] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d322c] sm:text-[0.68rem]";
 
 function formatPriser(prices: number[]) {
   const n = prices.filter((p) => p !== undefined && p !== null);
@@ -52,7 +45,7 @@ function PlakatLukketSeksjon({
   return (
     <details
       id={id}
-      className={`group rounded-2xl border border-[#8a7d6c]/40 ${MENY_KORT_BAKGRUNN} shadow-sm outline-none ring-0 open:border-[#b58952]/55 open:shadow-md [&[open]>summary]:rounded-t-2xl [&[open]>summary]:rounded-b-none`}
+      className={`group scroll-mt-24 rounded-2xl border border-[#8a7d6c]/40 ${MENY_KORT_BAKGRUNN} shadow-sm outline-none ring-0 open:border-[#b58952]/55 open:shadow-md [&[open]>summary]:rounded-t-2xl [&[open]>summary]:rounded-b-none`}
       {...(defaultOpen ? { open: true } : {})}
     >
       <summary className="flex w-full cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-4 marker:content-none outline-none transition-colors hover:bg-[#e5dfd6]/95 sm:px-5 sm:py-[1.125rem] [&::-webkit-details-marker]:hidden">
@@ -77,9 +70,20 @@ function PlakatLukketSeksjon({
   );
 }
 
-function PlakatUnderTittel({ children }: { children: React.ReactNode }) {
+function PlakatUnderTittel({
+  children,
+  id,
+  className = "",
+}: {
+  children: React.ReactNode;
+  id?: string;
+  className?: string;
+}) {
   return (
-    <h3 className="mb-3 mt-8 font-card text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-[#3f3a34] first:mt-0 sm:mt-9 sm:text-[0.76rem]">
+    <h3
+      id={id}
+      className={`mb-3 mt-8 font-card text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-[#3f3a34] first:mt-0 sm:mt-9 sm:text-[0.76rem] ${className}`}
+    >
       {children}
     </h3>
   );
@@ -88,9 +92,9 @@ function PlakatUnderTittel({ children }: { children: React.ReactNode }) {
 function ChiliLite({ spicy, labels }: { spicy?: boolean; labels: MenyPlakatLabels }) {
   if (!spicy) return null;
   return (
-    <span className="ml-1 inline text-base leading-none" title={labels.chiliTitle}>
+    <span className="ml-1 inline text-base leading-none" title={labels.spicyTitle}>
       🌶
-      <span className="sr-only">{labels.chiliSr}</span>
+      <span className="sr-only">{labels.spicySr}</span>
     </span>
   );
 }
@@ -114,10 +118,10 @@ function PlakatAllergenRett({
             {item.name}
           </h4>
           <ChiliLite spicy={item.spicy} labels={labels} />
-          {vegetarIkon(item.name) ? (
-            <span className="text-base leading-none" title={labels.footerVegetar}>
+          {erVegetarNavn(item.name) ? (
+            <span className="text-base leading-none" title={labels.vegetarianTitle}>
               🌱
-              <span className="sr-only"> {labels.footerVegetar}</span>
+              <span className="sr-only">{labels.vegetarianSr}</span>
             </span>
           ) : null}
         </div>
@@ -177,8 +181,8 @@ function PlakatPizzaListe({
               <span className="mr-2 font-card text-[0.75em] font-medium tabular-nums text-[#5c5852]">{p.num}.</span>
               {p.name}
               <ChiliLite spicy={p.spicy} labels={labels} />
-              {vegetarIkon(p.name) ? (
-                <span className="ml-1 text-base leading-none" title={labels.footerVegetar}>
+              {erVegetarNavn(p.name) ? (
+                <span className="ml-1 text-base leading-none" title={labels.vegetarianTitle}>
                   🌱
                 </span>
               ) : null}
@@ -191,7 +195,7 @@ function PlakatPizzaListe({
             <div className={favorittPrisSkille} aria-hidden />
             <div className="flex gap-5 text-right sm:gap-8">
               <div>
-                <span className={favorittPrisEtikett}>{labels.pizzaMedium}</span>
+                <span className={favorittPrisEtikett}>{labels.sizeMedium}</span>
                 <p
                   className={`font-display text-[clamp(0.95rem,3.5vw,1.3rem)] font-semibold leading-[1.05] tracking-[0.01em] tabular-nums sm:text-[1.5rem] ${FAVORITT_PRIS}`}
                 >
@@ -200,7 +204,7 @@ function PlakatPizzaListe({
                 </p>
               </div>
               <div>
-                <span className={favorittPrisEtikett}>{labels.pizzaStor}</span>
+                <span className={favorittPrisEtikett}>{labels.sizeLarge}</span>
                 <p
                   className={`font-display text-[clamp(0.95rem,3.5vw,1.3rem)] font-semibold leading-[1.05] tracking-[0.01em] tabular-nums sm:text-[1.5rem] ${FAVORITT_PRIS}`}
                 >
@@ -217,32 +221,37 @@ function PlakatPizzaListe({
 }
 
 function PlakatPizzaEkstraInfo({ labels }: { labels: MenyPlakatLabels }) {
+  const { pizzaExtras: px } = labels;
   return (
     <div className="mt-6 space-y-3.5 rounded-2xl border border-[#b0a69a] bg-[#e3ddd3] p-4 font-card text-[0.8rem] font-medium leading-[1.65] text-[#2a2624] sm:p-5 sm:text-[0.84rem] sm:leading-[1.7]">
-      <p className="font-semibold uppercase tracking-[0.1em] text-[#1f1c1a]">{labels.pizzaExtraTitle}</p>
+      <p className="font-semibold uppercase tracking-[0.1em] text-[#1f1c1a]">{px.heading}</p>
       <ul className="list-inside list-disc space-y-1.5 marker:text-[#8a827a]">
         <li>
-          {labels.pizzaExtraGluten}{" "}
+          {px.glutenFree}{" "}
           <span className={`font-semibold tabular-nums ${FAVORITT_PRIS}`}>249 kr</span>
         </li>
         <li>
-          {labels.pizzaExtraWhiteSauce}{" "}
-          <span className={`font-semibold tabular-nums ${FAVORITT_PRIS}`}>25 kr</span>
+          {px.whiteSauce} <span className={`font-semibold tabular-nums ${FAVORITT_PRIS}`}>25 kr</span>
         </li>
       </ul>
-      <p className="font-semibold uppercase tracking-[0.08em] text-[#1f1c1a]">{labels.pizzaExtraLine}</p>
+      <p>
+        <span className="font-semibold uppercase tracking-[0.08em] text-[#1f1c1a]">
+          {px.extrasTitle}
+        </span>{" "}
+        {px.extrasBody}
+      </p>
     </div>
   );
 }
 
 function PlakatKompaktListe({
   items,
-  labels,
   startAt = 1,
+  labels,
 }: {
   items: MenyAllergenItem[];
-  labels: MenyPlakatLabels;
   startAt?: number;
+  labels: MenyPlakatLabels;
 }) {
   return (
     <ul className="space-y-3 border-t border-dotted border-[#b0a699] pt-4 font-card text-[0.8rem] font-normal leading-snug text-[#2a2624] sm:text-[0.84rem]">
@@ -300,9 +309,13 @@ function PlakatValgfriePoteter({
   );
 }
 
-export function MenyPlakatReferanse({ locale = "no" }: { locale?: MenyLocale }) {
-  const t = menyPlakatLabels(locale);
-  const d = menyPlakatData(locale);
+export function MenyPlakatReferanse({
+  locale = defaultMenyLocale,
+}: {
+  locale?: MenyLocale;
+}) {
+  const labels = getMenyPlakatLabels(locale);
+  const data = getMenyPlakatData(locale);
 
   return (
     <div className="relative z-0 w-full max-w-none flex-1">
@@ -313,7 +326,7 @@ export function MenyPlakatReferanse({ locale = "no" }: { locale?: MenyLocale }) 
           </h1>
           <p className="mt-2.5 flex items-center justify-center gap-2 font-card text-[0.68rem] font-medium uppercase tracking-[0.18em] text-[#5a5652] sm:text-[0.78rem]">
             <span className="h-px w-6 bg-[rgba(181,137,82,0.45)] sm:w-10" aria-hidden />
-            {t.tagline}
+            {labels.tagline}
             <span className="h-px w-6 bg-[rgba(181,137,82,0.45)] sm:w-10" aria-hidden />
           </p>
         </div>
@@ -321,169 +334,165 @@ export function MenyPlakatReferanse({ locale = "no" }: { locale?: MenyLocale }) 
         <div className="relative z-[2] mt-6 flex flex-wrap items-center justify-center gap-3 border-b border-[#c9c2b8] pb-7 sm:mt-8 sm:gap-4">
           <a
             href={SITE.phoneHref}
-            className="inline-flex min-h-11 min-w-[5.5rem] items-center justify-center rounded-lg border-2 border-[#4d4038] bg-[#e8e2da] px-4 py-2.5 font-card text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#1a1816] shadow-sm transition hover:border-[#3d322c] hover:bg-[#efebe5] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d322c] sm:text-[0.68rem]"
-            aria-label={`${t.ring} ${SITE.phoneDisplay}`}
+            className={KNAPP_KLASSE}
+            aria-label={labels.callAria(SITE.phoneDisplay)}
           >
-            {t.ring}
+            {labels.call}
           </a>
-          <Link
-            href={t.langHref}
-            className="inline-flex min-h-11 min-w-[5.5rem] items-center justify-center rounded-lg border-2 border-[#4d4038] bg-[#e8e2da] px-4 py-2.5 font-card text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#1a1816] shadow-sm transition hover:border-[#3d322c] hover:bg-[#efebe5] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d322c] sm:text-[0.68rem]"
-          >
-            {t.langSwitch}
+          <Link href="/" className={KNAPP_KLASSE}>
+            {labels.home}
           </Link>
-          <Link
-            href="/"
-            className="inline-flex min-h-11 min-w-[5.5rem] items-center justify-center rounded-lg border-2 border-[#4d4038] bg-[#e8e2da] px-4 py-2.5 font-card text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#1a1816] shadow-sm transition hover:border-[#3d322c] hover:bg-[#efebe5] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d322c] sm:text-[0.68rem]"
-          >
-            {t.home}
+          <Link href={labels.otherMenu.href} className={KNAPP_KLASSE}>
+            {labels.otherMenu.text}
           </Link>
         </div>
 
         <div className="relative z-[2] mt-8 text-center sm:mt-10">
           <div className="flex justify-center">
-            <MenyHeroTittel title={t.menuTitle} />
+            <span className="font-display text-[clamp(2.75rem,14vw,5.5rem)] font-semibold uppercase leading-[0.95] tracking-[0.03em] text-[#1a1816]">
+              {labels.heroTitle}
+            </span>
           </div>
           <p className="mt-5 font-card text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[#5a5652] sm:mt-6 sm:text-[0.75rem]">
-            {t.heroSubtitle}
+            {labels.heroSubtitle}
           </p>
           <div className="mx-auto mt-5 h-px w-16 bg-[rgba(181,137,82,0.45)] sm:mt-6" aria-hidden />
         </div>
 
         <div className="relative z-[2] mt-8 space-y-5 sm:mt-10 sm:space-y-6">
-          <PlakatLukketSeksjon id="meny-pizza" title={t.sections.pizza} defaultOpen>
-            <PlakatPizzaListe pizzas={d.pizza} labels={t} />
-            <PlakatPizzaEkstraInfo labels={t} />
+          <PlakatLukketSeksjon id="pizza" title={labels.sections.pizza} defaultOpen>
+            <PlakatPizzaListe pizzas={data.pizza} labels={labels} />
+            <PlakatPizzaEkstraInfo labels={labels} />
           </PlakatLukketSeksjon>
 
-          <PlakatLukketSeksjon id="meny-hovedretter" title={t.sections.hovedretter}>
-            <PlakatUnderTittel>{t.sub.kjott}</PlakatUnderTittel>
+          <PlakatLukketSeksjon id="hovedretter" title={labels.sections.mains}>
+            <PlakatUnderTittel>{labels.subs.meat}</PlakatUnderTittel>
             <ul className="divide-y divide-[#d0c9c0]">
-              {d.kjottSnadderPastaLeft.map((item, i) => (
-                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={t} />
+              {data.kjottSnadderPastaLeft.map((item, i) => (
+                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={labels} />
               ))}
             </ul>
             <p className="mb-1 mt-5 font-card text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-[#3f3a34]">
-              {t.sub.valgfriePoteter}
+              {labels.subs.optionalPotatoes}
             </p>
-            <PlakatValgfriePoteter items={d.valgfriePoteter} />
+            <PlakatValgfriePoteter items={data.valgfriePoteter} />
 
-            <PlakatUnderTittel>{t.sub.snadder}</PlakatUnderTittel>
+            <PlakatUnderTittel id="snadder" className="scroll-mt-28">
+              {labels.subs.stirFry}
+            </PlakatUnderTittel>
             <ul className="divide-y divide-[#d0c9c0]">
-              {d.snadderItems.map((item, i) => (
-                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={t} />
+              {data.snadderItems.map((item, i) => (
+                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={labels} />
               ))}
             </ul>
 
-            <PlakatUnderTittel>{t.sub.pasta}</PlakatUnderTittel>
+            <PlakatUnderTittel>{labels.subs.pasta}</PlakatUnderTittel>
             <ul className="divide-y divide-[#d0c9c0]">
-              {d.pastaItems.map((item, i) => (
-                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={t} />
+              {data.pastaItems.map((item, i) => (
+                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={labels} />
               ))}
             </ul>
 
-            <PlakatUnderTittel>{t.sub.burgere}</PlakatUnderTittel>
+            <PlakatUnderTittel>{labels.subs.burgers}</PlakatUnderTittel>
             <ul className="divide-y divide-[#d0c9c0]">
-              {d.burgereSalaterRight.map((item, i) => (
-                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={t} />
+              {data.burgereSalaterRight.map((item, i) => (
+                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={labels} />
               ))}
             </ul>
             <p className="mb-1 mt-5 font-card text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-[#3f3a34]">
-              {t.sub.burgerEkstra}
+              {labels.subs.burgerExtras}
             </p>
-            <PlakatKompaktListe items={d.burgerEkstra} labels={t} />
+            <PlakatKompaktListe items={data.burgerEkstra} labels={labels} />
 
-            <PlakatUnderTittel>{t.sub.salater}</PlakatUnderTittel>
+            <PlakatUnderTittel>{labels.subs.salads}</PlakatUnderTittel>
             <ul className="divide-y divide-[#d0c9c0]">
-              {d.salater.map((item, i) => (
-                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={t} />
+              {data.salater.map((item, i) => (
+                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={labels} />
               ))}
             </ul>
           </PlakatLukketSeksjon>
 
-          <PlakatLukketSeksjon id="meny-kebab" title={t.sections.kebab}>
+          <PlakatLukketSeksjon id="kebab" title={labels.sections.kebab}>
             <ul className="divide-y divide-[#d0c9c0]">
-              {d.kebabItems.map((item, i) => (
-                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={t} />
+              {data.kebabItems.map((item, i) => (
+                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={labels} />
               ))}
             </ul>
           </PlakatLukketSeksjon>
 
-          <PlakatLukketSeksjon id="meny-barnemeny" title={t.sections.barnemeny}>
-            <PlakatKompaktListe items={d.barnemenySimple} labels={t} />
-            <p className="mt-4 font-card text-[0.66rem] font-medium text-[#5c5650]">
-              {t.barnemenyNote}
-            </p>
+          <PlakatLukketSeksjon id="barnemeny" title={labels.sections.kids}>
+            <PlakatKompaktListe items={data.barnemenySimple} labels={labels} />
+            <p className="mt-4 font-card text-[0.66rem] font-medium text-[#5c5650]">{labels.kidsNote}</p>
           </PlakatLukketSeksjon>
 
-          <PlakatLukketSeksjon id="meny-smaretter" title={t.sections.smaretter}>
+          <PlakatLukketSeksjon id="smaretter" title={labels.sections.smallPlates}>
             <ul className="divide-y divide-[#d0c9c0]">
-              {d.smaretterEtc.map((item, i) => (
-                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={t} />
+              {data.smaretterEtc.map((item, i) => (
+                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={labels} />
               ))}
             </ul>
           </PlakatLukketSeksjon>
 
-          <PlakatLukketSeksjon id="meny-dessert" title={t.sections.dessert}>
+          <PlakatLukketSeksjon id="dessert" title={labels.sections.dessert}>
             <ul className="divide-y divide-[#d0c9c0]">
-              {d.dessertItems.map((item, i) => (
-                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={t} />
+              {data.dessertItems.map((item, i) => (
+                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={labels} />
               ))}
             </ul>
           </PlakatLukketSeksjon>
 
-          <PlakatLukketSeksjon id="meny-drikke" title={t.sections.drikke}>
-            <PlakatKompaktListe items={d.drikkeLyst} labels={t} />
+          <PlakatLukketSeksjon id="drikke" title={labels.sections.drinksSoft}>
+            <PlakatKompaktListe items={data.drikkeLyst} labels={labels} />
           </PlakatLukketSeksjon>
 
-          <PlakatLukketSeksjon id="meny-alkohol" title={t.sections.alkohol}>
-            <PlakatUnderTittel>{t.sub.alkoholCer}</PlakatUnderTittel>
-            <PlakatKompaktListe items={d.alkoholCer} labels={t} />
+          <PlakatLukketSeksjon id="alkohol" title={labels.sections.drinksAlcohol}>
+            <PlakatUnderTittel>{labels.subs.beerAlcopops}</PlakatUnderTittel>
+            <PlakatKompaktListe items={data.alkoholCer} labels={labels} />
 
-            <PlakatUnderTittel>{t.sub.cocktails}</PlakatUnderTittel>
-            <PlakatKompaktListe items={d.cocktailItems} labels={t} />
+            <PlakatUnderTittel>{labels.subs.cocktails}</PlakatUnderTittel>
+            <PlakatKompaktListe items={data.cocktailItems} labels={labels} />
 
-            <PlakatUnderTittel>{t.sub.vin}</PlakatUnderTittel>
+            <PlakatUnderTittel>{labels.subs.wineList}</PlakatUnderTittel>
             <ul className="divide-y divide-[#d0c9c0]">
-              {d.vinListe.map((item, i) => (
-                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={t} />
+              {data.vinListe.map((item, i) => (
+                <PlakatAllergenRett key={item.name} item={item} nr={i + 1} labels={labels} />
               ))}
             </ul>
 
-            <PlakatUnderTittel>{t.sub.brennevin}</PlakatUnderTittel>
-            <PlakatKompaktListe items={d.brennevinItems} labels={t} />
+            <PlakatUnderTittel>{labels.subs.spirits}</PlakatUnderTittel>
+            <PlakatKompaktListe items={data.brennevinItems} labels={labels} />
 
-            <PlakatUnderTittel>{t.sub.shots}</PlakatUnderTittel>
-            <PlakatKompaktListe items={d.shots} labels={t} />
+            <PlakatUnderTittel>{labels.subs.shots}</PlakatUnderTittel>
+            <PlakatKompaktListe items={data.shots} labels={labels} />
 
-            <PlakatUnderTittel>{t.sub.drinker}</PlakatUnderTittel>
-            <PlakatKompaktListe items={d.drinkerMixed} labels={t} />
+            <PlakatUnderTittel>{labels.subs.mixedDrinks}</PlakatUnderTittel>
+            <PlakatKompaktListe items={data.drinkerMixed} labels={labels} />
           </PlakatLukketSeksjon>
         </div>
 
         <footer className="relative z-[2] mt-12 border-t border-[#c9c2b8] pt-9 text-center sm:mt-14 sm:pt-10">
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 font-card text-[0.7rem] font-medium uppercase tracking-[0.08em] text-[#5c5652] sm:gap-x-7 sm:text-[0.74rem]">
             <span className="inline-flex items-center gap-2">
-              <span aria-hidden>🌶️</span> {t.footerSterk}
+              <span aria-hidden>🌶️</span> {labels.footer.spicy}
             </span>
             <span className="inline-flex items-center gap-2">
-              <span aria-hidden>🌱</span> {t.footerVegetar}
+              <span aria-hidden>🌱</span> {labels.footer.vegetarian}
             </span>
             <span className="inline-flex items-center gap-2">
-              <span aria-hidden>🥛</span> {t.footerMelk}
+              <span aria-hidden>🥛</span> {labels.footer.mayContainMilk}
             </span>
           </div>
           <p className={`mt-6 font-display text-[0.7rem] font-medium uppercase tracking-[0.2em] sm:text-[0.74rem] ${FAVORITT_PRIS}`}>
-            {t.footerTakeaway}
+            {labels.footer.takeaway}
           </p>
           <p className="mx-auto mt-5 max-w-prose font-card text-[0.66rem] font-normal leading-relaxed text-[#5c5652] sm:text-[0.7rem]">
-            {t.footerAllergen}
+            {labels.footer.allergenNote}
           </p>
           <Link
             href="/"
             className="mt-6 inline-block font-card text-[0.66rem] font-medium text-[#3d3a37] underline-offset-[3px] transition hover:text-[#1f1c1a] hover:underline"
           >
-            {t.footerHome}
+            {labels.footer.homeLink}
           </Link>
         </footer>
       </div>

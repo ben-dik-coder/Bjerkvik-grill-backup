@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DEV_CACHE === "1" ? ".next-dev" : ".next",
   /** Skjul Next-indikator / mindre dev-UI — bedre for kundedemo også i dev */
   devIndicators: false,
+  async redirects() {
+    return [
+      { source: "/menu", destination: "/meny", permanent: true },
+      { source: "/menu/:path*", destination: "/meny/:path*", permanent: true },
+    ];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],

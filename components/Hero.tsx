@@ -24,8 +24,8 @@ import {
 import { Logo } from "./Logo";
 import { LvMenuCoverImage } from "./LvMenuCoverImage";
 import { ScrollReveal } from "./ScrollReveal";
+import { FavorittMenyKort } from "./FavorittMenyKort";
 import {
-  FavorittMenyKort,
   FAVORITT_ALL_IN_BEEF,
   FAVORITT_BIFFSNADDER,
   FAVORITT_BJERKVIK_SPESIAL,
@@ -33,7 +33,7 @@ import {
   FAVORITT_MEATLOVER,
   FAVORITT_MEKSISNADDER,
   FAVORITT_TOUCH,
-} from "./FavorittMenyKort";
+} from "@/lib/favoritt-meny-kort-props";
 import { StarsRow, parseRatingDisplay } from "@/components/Reviews";
 import { useUiVariant } from "@/components/UiVariantProvider";
 import { IMG, OPENING_WEEK, SITE } from "@/lib/constants";
@@ -41,7 +41,7 @@ import { FORSIDE_PLAKAT_TOPBAR_BG } from "@/lib/plakat-bakgrunn";
 import { LV_MENU, HURTIGVALG_BIFF_BANNER } from "@/lib/layout-valg/menu-data";
 
 const FAVORITT_KORT_LENKE_KLASSE =
-  "group/card relative flex h-64 w-56 shrink-0 flex-col overflow-hidden rounded-2xl border border-[rgba(181,137,82,0.45)] sm:h-64 sm:w-60 md:rounded-[18px]";
+  "group/card relative flex h-64 w-56 shrink-0 touch-manipulation flex-col overflow-hidden rounded-2xl border border-[rgba(181,137,82,0.45)] sm:h-64 sm:w-60 md:rounded-[18px]";
 
 const NAV_LINKS = [
   { href: "#hjem", label: "Hjem", Icon: Home },
@@ -139,8 +139,8 @@ function HeroMobilReferanseOppsett() {
     "font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-[#e8cf9a] sm:text-[11px]";
 
   return (
-    <div className="mx-auto flex w-full max-w-[min(100%,26rem)] flex-col gap-6 px-1 py-2 max-lg:flex-none max-lg:justify-start sm:max-w-md sm:gap-7 md:gap-8 md:py-3 lg:min-h-0 lg:max-w-xl lg:flex-1 lg:justify-center lg:gap-12">
-      <div className="shrink-0 rounded-2xl bg-[rgba(12,10,9,0.58)] px-4 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_12px_40px_rgba(0,0,0,0.35)] ring-1 ring-black/35 sm:px-5 sm:py-6">
+    <div className="mx-auto flex min-h-0 w-full max-w-[min(100%,26rem)] flex-1 flex-col px-1 py-2 sm:max-w-md md:py-3 lg:max-w-xl">
+      <div className="rounded-2xl bg-[rgba(12,10,9,0.58)] px-4 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_12px_40px_rgba(0,0,0,0.35)] ring-1 ring-black/35 sm:px-5 sm:py-6">
       <div className="flex flex-col items-center text-center">
         <p className="font-display text-[11px] font-bold uppercase tracking-[0.26em] text-[#e8cf9a] [text-shadow:0_1px_3px_rgba(0,0,0,0.65)] sm:text-xs">
           Velkommen til
@@ -192,7 +192,7 @@ function HeroMobilReferanseOppsett() {
       </div>
       </div>
 
-      <div className="flex w-full shrink-0 flex-col gap-3 sm:gap-4">
+      <div className="mt-auto flex w-full flex-col gap-3 pt-4 sm:gap-4 sm:pt-5 md:gap-5 md:pt-6">
         <div className="flex w-full flex-row items-stretch justify-center gap-2.5 sm:gap-3">
         <Link
           href="/meny"
@@ -219,9 +219,9 @@ function HeroMobilReferanseOppsett() {
         className="w-full rounded-xl border border-white/[0.14] bg-[rgba(18,16,14,0.92)] px-1 py-3 shadow-[0_14px_40px_rgba(0,0,0,0.45)] sm:px-2 sm:py-4"
         aria-label="Åpningstider, takeaway og adresse"
       >
-        <div className="grid w-full grid-cols-3 divide-x divide-white/[0.12]">
-          <div className="flex min-w-0 flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
-            <Clock className="size-[18px] shrink-0 text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
+        <div className="grid grid-cols-3 divide-x divide-white/[0.12]">
+          <div className="flex flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
+            <Clock className="size-[18px] text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
             <p className={infoStripeTitleKlasser}>
               Åpningstider
             </p>
@@ -244,8 +244,8 @@ function HeroMobilReferanseOppsett() {
             )}
           </div>
 
-          <div className="flex min-w-0 flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
-            <ShoppingBag className="size-[18px] shrink-0 text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
+          <div className="flex flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
+            <ShoppingBag className="size-[18px] text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
             <p className={infoStripeTitleKlasser}>
               Takeaway
             </p>
@@ -253,8 +253,8 @@ function HeroMobilReferanseOppsett() {
             <p className="text-[12px] font-medium leading-tight text-white/92 sm:text-[13px]">– klar når du er!</p>
           </div>
 
-          <div className="flex min-w-0 flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
-            <MapPin className="size-[18px] shrink-0 text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
+          <div className="flex flex-col items-center gap-1.5 px-1 py-0.5 text-center sm:gap-2 sm:px-2">
+            <MapPin className="size-[18px] text-white/95 sm:size-5" strokeWidth={1.75} aria-hidden />
             <p className={infoStripeTitleKlasser}>
               Finn oss
             </p>
@@ -408,6 +408,12 @@ export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean 
     };
   }, [menuOpen]);
 
+  useEffect(() => {
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
+
   return (
     <header
       id="hjem"
@@ -493,7 +499,7 @@ export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean 
           }`}
         >
           <div
-            className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+            className="pointer-events-none z-0 max-lg:sticky max-lg:top-0 max-lg:mb-[calc(-100svh)] max-lg:h-[100svh] max-lg:w-full max-lg:shrink-0 max-lg:overflow-hidden lg:absolute lg:inset-0 lg:mb-0"
             aria-hidden
           >
             <div className="absolute inset-0 overflow-hidden bg-[#453a32]">
@@ -552,7 +558,7 @@ export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean 
             </div>
 
             <div
-              className={`flex w-full flex-col max-lg:flex-none max-lg:justify-start lg:min-h-0 lg:flex-1 ${
+              className={`flex min-h-0 w-full flex-1 flex-col ${
                 synkMenyBakgrunn
                   ? "items-center px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2 text-center md:px-8 md:pb-7 md:pt-3 lg:px-10 lg:pb-9 lg:pt-6"
                   : "items-stretch px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-3 lg:px-12 lg:pb-14 lg:pt-6"
@@ -566,7 +572,7 @@ export function Hero({ synkMenyBakgrunn = false }: { synkMenyBakgrunn?: boolean 
 
       <section
         aria-labelledby="forside-intro-heading"
-        className="border-t border-[#b58952]/35 bg-[#453a32] pb-4 pt-0 text-[#e8e2da] md:pb-5 md:pt-0 lg:pb-6"
+        className="border-t border-[#b58952]/35 bg-[#453a32] pb-4 pt-4 text-[#e8e2da] md:pb-5 md:pt-5 lg:pb-6 lg:pt-6"
       >
         <ScrollReveal className="mx-auto max-w-2xl px-4 py-5 md:px-8 md:py-7">
           <div className="rounded-2xl border border-white/[0.08] border-b-black/40 bg-[#4e4a47] px-4 py-5 shadow-[0_14px_36px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.06)] md:px-6 md:py-6">
