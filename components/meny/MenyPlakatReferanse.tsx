@@ -228,7 +228,7 @@ function PlakatPizzaEkstraInfo({ labels }: { labels: MenyPlakatLabels }) {
       <ul className="list-inside list-disc space-y-1.5 marker:text-[#8a827a]">
         <li>
           {px.glutenFree}{" "}
-          <span className={`font-semibold tabular-nums ${FAVORITT_PRIS}`}>249 kr</span>
+          <span className={`font-semibold tabular-nums ${FAVORITT_PRIS}`}>250 kr</span>
         </li>
         <li>
           {px.whiteSauce} <span className={`font-semibold tabular-nums ${FAVORITT_PRIS}`}>25 kr</span>

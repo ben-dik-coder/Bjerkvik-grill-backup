@@ -8,7 +8,7 @@ export const FAVORITT_TOUCH: FavorittMenyKortProps = {
   titleLine2: "",
   description:
     "Serveres med stekt grønnsaker, bacon, sjampinjong i creme rødvinsaus og valgfrie poteter.",
-  price: "385",
+  price: "405",
   accent: "flame",
   tags: [{ kind: "alert", text: "Egg, melk, selleri — spor gluten" }],
 };
@@ -19,8 +19,8 @@ export const FAVORITT_MEATLOVER: FavorittMenyKortProps = {
   titleLine2: "lover",
   description: "Tomatsaus, ost, skinke, pepperoni, kjøttdeig, biff og bacon.",
   priceLines: [
-    { label: "Medium", amount: 219 },
-    { label: "Stor", amount: 309 },
+    { label: "Medium", amount: 239 },
+    { label: "Stor", amount: 339 },
   ],
   accent: "pizza",
   tags: [
@@ -35,7 +35,7 @@ export const FAVORITT_BIFFSNADDER: FavorittMenyKortProps = {
   titleLine2: "snadder",
   description:
     "Biff indrefilet i terninger, paprika, løk, sopp — serveres med salat, pommes frites og hjemmelagd bearnaisesaus.",
-  price: "285",
+  price: "305",
   accent: "flame",
   tags: [{ kind: "alert", text: "Egg, selleri" }],
 };
@@ -46,7 +46,7 @@ export const FAVORITT_ALL_IN_BEEF: FavorittMenyKortProps = {
   titleLine2: "beef",
   description:
     "170 g beefburger med kebabkjøtt, ost, bacon, BBQ-saus, løk, tomat, salat og rømmedressing. Pommes frites, løkringer og BBQ-dip.",
-  price: "245",
+  price: "265",
   accent: "flame",
   tags: [{ kind: "alert", text: "Egg, gluten, melk, sennep, soya" }],
 };
@@ -57,7 +57,7 @@ export const FAVORITT_JUICY_LUCY: FavorittMenyKortProps = {
   titleLine2: "Lucy",
   description:
     "170 g beefburger med BBQ-saus, ost og bacon, sylteagurk, mais, tomat, løk, salat og coleslaw. Pommes frites, løkringer og BBQ-dip.",
-  price: "245",
+  price: "265",
   accent: "flame",
   tags: [{ kind: "alert", text: "Egg, gluten, melk, sennep, soya" }],
 };
@@ -69,8 +69,8 @@ export const FAVORITT_BJERKVIK_SPESIAL: FavorittMenyKortProps = {
   description:
     "Tomatsaus, ost, kylling, kjøttdeig, løk, paprika, bacon og svartpepper.",
   priceLines: [
-    { label: "Medium", amount: 219 },
-    { label: "Stor", amount: 309 },
+    { label: "Medium", amount: 239 },
+    { label: "Stor", amount: 339 },
   ],
   accent: "pizza",
   tags: [
@@ -85,7 +85,7 @@ export const FAVORITT_MEKSISNADDER: FavorittMenyKortProps = {
   titleLine2: "biffsnadder",
   description:
     "Biff indrefilet i terninger, paprika, løk, sopp, jalapeños — serveres med salat, pommes frites og hjemmelaget peppersaus.",
-  price: "285",
+  price: "305",
   accent: "flame",
   tags: [
     {
